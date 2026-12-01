@@ -1,6 +1,6 @@
 # Machine Learning: Foundations, Algorithms, and Practice — Code
 
-The code for *Machine Learning: Foundations, Algorithms, and Practice*, by Kevin A. Lee, PhD, Book 2 of the Computer Science Series. The book teaches machine learning by building a small library, `tinyml`, from scratch in Python and NumPy, from linear models and trees to neural networks, Transformers, reinforcement learning, and production systems.
+The code for *Machine Learning: Foundations, Algorithms, and Practice*, by Kevin A. Lee, PhD, Book 3 of the Computer Science Series. The book teaches machine learning by building a small library, `tinyml`, from scratch in Python and NumPy, from linear models and trees to neural networks, Transformers, reinforcement learning, and production systems.
 
 This repository matches the **first printing, 2026**. Corrections are listed in [ERRATA.md](ERRATA.md).
 
