@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="304" viewBox="0 0 640 304" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Two ways to get a program. In conventional programming, rules written by a person and data go into a program, which produces answers. In machine learning, examples (data plus answers) go into a learning algorithm, which produces a model, the learned rules; the model then turns new data into predicted answers.">
+<title>Writing rules versus learning them</title>
+<rect width="640" height="304" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<text x="40" y="26" font-size="12" fill="#6B7280" letter-spacing="1">CONVENTIONAL PROGRAMMING</text>
+<rect x="40" y="40" width="200" height="40" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="140" y="65" font-size="13" fill="#1F2937" text-anchor="middle">rules (written by a person)</text>
+<rect x="40" y="96" width="200" height="40" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="140" y="121" font-size="13" fill="#1F2937" text-anchor="middle">data</text>
+<rect x="280" y="68" width="140" height="40" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="350" y="93" font-size="13" fill="#1F2937" text-anchor="middle">program</text>
+<rect x="460" y="68" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.2"/>
+<text x="530" y="93" font-size="13" fill="#1F2937" text-anchor="middle">answers</text>
+<path d="M240,60 C262,60 258,78 277,79" fill="none" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,116 C262,116 258,98 277,97" fill="none" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="420" y1="88" x2="457" y2="88" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="40" y="172" font-size="12" fill="#6B7280" letter-spacing="1">MACHINE LEARNING</text>
+<rect x="40" y="186" width="200" height="40" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="140" y="211" font-size="13" fill="#1F2937" text-anchor="middle">examples (data + answers)</text>
+<rect x="280" y="186" width="140" height="40" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="350" y="211" font-size="13" fill="#1F2937" text-anchor="middle">learning algorithm</text>
+<rect x="460" y="186" width="140" height="40" rx="6" fill="#ECECFE" stroke="#6667F4" stroke-width="2.2"/>
+<text x="530" y="203" font-size="13" fill="#1F2937" text-anchor="middle" font-weight="600">model</text>
+<text x="530" y="219" font-size="12" fill="#4B4FD1" text-anchor="middle">(learned rules)</text>
+<line x1="240" y1="206" x2="277" y2="206" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="420" y1="206" x2="457" y2="206" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="40" y="246" width="200" height="40" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="140" y="271" font-size="13" fill="#1F2937" text-anchor="middle">new data</text>
+<rect x="280" y="246" width="140" height="40" rx="6" fill="#ECECFE" stroke="#6667F4" stroke-width="2.2"/>
+<text x="350" y="271" font-size="13" fill="#1F2937" text-anchor="middle" font-weight="600">model</text>
+<rect x="460" y="246" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.2"/>
+<text x="530" y="271" font-size="13" fill="#1F2937" text-anchor="middle">predicted answers</text>
+<line x1="240" y1="266" x2="277" y2="266" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="420" y1="266" x2="457" y2="266" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

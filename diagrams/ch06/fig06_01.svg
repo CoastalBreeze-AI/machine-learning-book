@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="286" viewBox="0 0 640 286" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Five-fold cross-validation. The data are split into five folds. In split k, fold k is the test fold and the other four folds are for training, giving score k. The cross-validation estimate is the mean of scores 1 to 5, and every row is tested exactly once.">
+<title>Five-fold cross-validation</title>
+<rect width="640" height="286" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+</defs>
+<text x="148" y="32" font-size="13" fill="#6B7280" text-anchor="middle">fold 1</text>
+<text x="230" y="32" font-size="13" fill="#6B7280" text-anchor="middle">fold 2</text>
+<text x="312" y="32" font-size="13" fill="#6B7280" text-anchor="middle">fold 3</text>
+<text x="394" y="32" font-size="13" fill="#6B7280" text-anchor="middle">fold 4</text>
+<text x="476" y="32" font-size="13" fill="#6B7280" text-anchor="middle">fold 5</text>
+<text x="94" y="66" font-size="13" fill="#1F2937" text-anchor="end">split 1</text>
+<rect x="110" y="46" width="76" height="30" rx="4" fill="#6667F4"/>
+<text x="148" y="66" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="600">test</text>
+<rect x="192" y="46" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="230" y="66" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="274" y="46" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="312" y="66" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="356" y="46" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="394" y="66" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="438" y="46" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="476" y="66" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<line x1="522" y1="61" x2="554" y2="61" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="562" y="66" font-size="13" fill="#1F2937">score 1</text>
+<text x="94" y="104" font-size="13" fill="#1F2937" text-anchor="end">split 2</text>
+<rect x="110" y="84" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="148" y="104" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="192" y="84" width="76" height="30" rx="4" fill="#6667F4"/>
+<text x="230" y="104" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="600">test</text>
+<rect x="274" y="84" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="312" y="104" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="356" y="84" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="394" y="104" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="438" y="84" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="476" y="104" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<line x1="522" y1="99" x2="554" y2="99" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="562" y="104" font-size="13" fill="#1F2937">score 2</text>
+<text x="94" y="142" font-size="13" fill="#1F2937" text-anchor="end">split 3</text>
+<rect x="110" y="122" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="148" y="142" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="192" y="122" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="230" y="142" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="274" y="122" width="76" height="30" rx="4" fill="#6667F4"/>
+<text x="312" y="142" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="600">test</text>
+<rect x="356" y="122" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="394" y="142" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="438" y="122" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="476" y="142" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<line x1="522" y1="137" x2="554" y2="137" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="562" y="142" font-size="13" fill="#1F2937">score 3</text>
+<text x="94" y="180" font-size="13" fill="#1F2937" text-anchor="end">split 4</text>
+<rect x="110" y="160" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="148" y="180" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="192" y="160" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="230" y="180" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="274" y="160" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="312" y="180" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="356" y="160" width="76" height="30" rx="4" fill="#6667F4"/>
+<text x="394" y="180" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="600">test</text>
+<rect x="438" y="160" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="476" y="180" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<line x1="522" y1="175" x2="554" y2="175" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="562" y="180" font-size="13" fill="#1F2937">score 4</text>
+<text x="94" y="218" font-size="13" fill="#1F2937" text-anchor="end">split 5</text>
+<rect x="110" y="198" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="148" y="218" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="192" y="198" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="230" y="218" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="274" y="198" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="312" y="218" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="356" y="198" width="76" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="394" y="218" font-size="13" fill="#6B7280" text-anchor="middle">train</text>
+<rect x="438" y="198" width="76" height="30" rx="4" fill="#6667F4"/>
+<text x="476" y="218" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="600">test</text>
+<line x1="522" y1="213" x2="554" y2="213" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="562" y="218" font-size="13" fill="#1F2937">score 5</text>
+<text x="320" y="258" font-size="13" fill="#1F2937" text-anchor="middle">CV estimate = mean of scores 1–5; every row is tested exactly once</text>
+</svg>

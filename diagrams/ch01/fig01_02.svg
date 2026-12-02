@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="262" viewBox="0 0 640 262" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The workflow of a machine learning project as a loop of seven stages: 1. frame the problem, 2. get data, 3. build a baseline, 4. model, 5. evaluate honestly, 6. deploy, and 7. monitor and retrain. From monitoring, arrows lead back to stage 1 and stage 2.">
+<title>The machine learning workflow</title>
+<rect width="640" height="262" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<rect x="21" y="40" width="104" height="54" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="73" y="63" font-size="13" fill="#1F2937" text-anchor="middle">1. Frame the</text>
+<text x="73" y="81" font-size="13" fill="#1F2937" text-anchor="middle">problem</text>
+<line x1="125" y1="67" x2="144" y2="67" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="147" y="40" width="104" height="54" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="199" y="63" font-size="13" fill="#1F2937" text-anchor="middle">2. Get</text>
+<text x="199" y="81" font-size="13" fill="#1F2937" text-anchor="middle">data</text>
+<line x1="251" y1="67" x2="270" y2="67" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="273" y="40" width="104" height="54" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="325" y="63" font-size="13" fill="#1F2937" text-anchor="middle">3. Build</text>
+<text x="325" y="81" font-size="13" fill="#1F2937" text-anchor="middle">baseline</text>
+<line x1="377" y1="67" x2="396" y2="67" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="399" y="40" width="104" height="54" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="451" y="72" font-size="13" fill="#1F2937" text-anchor="middle">4. Model</text>
+<line x1="503" y1="67" x2="522" y2="67" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="525" y="40" width="104" height="54" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="577" y="63" font-size="13" fill="#1F2937" text-anchor="middle">5. Evaluate</text>
+<text x="577" y="81" font-size="13" fill="#1F2937" text-anchor="middle">honestly</text>
+<rect x="525" y="170" width="104" height="54" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="577" y="202" font-size="13" fill="#1F2937" text-anchor="middle">6. Deploy</text>
+<line x1="577" y1="94" x2="577" y2="167" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="129" y="170" width="140" height="54" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="199" y="193" font-size="13" fill="#1F2937" text-anchor="middle">7. Monitor</text>
+<text x="199" y="211" font-size="13" fill="#1F2937" text-anchor="middle">and retrain</text>
+<line x1="525" y1="197" x2="272" y2="197" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="199" y1="170" x2="199" y2="97" stroke="#6667F4" stroke-width="2.4" marker-end="url(#arrowAccent)"/>
+<path d="M129.0,197.0 L73.0,197.0 L73.0,97" fill="none" stroke="#6667F4" stroke-width="2.4" marker-end="url(#arrowAccent)" stroke-linejoin="round"/>
+<text x="83" y="132" font-size="12" fill="#4B4FD1">back to an</text>
+<text x="83" y="148" font-size="12" fill="#4B4FD1">earlier stage</text>
+</svg>

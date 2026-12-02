@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="402" viewBox="0 0 640 402" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The lab's convolutional network, layer by layer, with output shapes and parameter counts. Input: 1 by 12 by 12. Conv 3x3 with 8 channels: 8 by 12 by 12, 80 parameters. ReLU and MaxPool: 8 by 6 by 6. Conv 3x3 with 16 channels: 16 by 6 by 6, 1,168 parameters. ReLU and MaxPool: 16 by 3 by 3. Flatten: 144. Linear: 4, 580 parameters. The spatial size shrinks while the number of channels grows.">
+<title>The lab's convolutional network</title>
+<rect width="640" height="402" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+</defs>
+<text x="120" y="26" font-size="12" fill="#6B7280" text-anchor="middle" letter-spacing="1">LAYER</text>
+<text x="262" y="26" font-size="12" fill="#6B7280" letter-spacing="1">OUTPUT SHAPE</text>
+<text x="610" y="26" font-size="12" fill="#6B7280" text-anchor="end" letter-spacing="1">PARAMETERS</text>
+<rect x="40" y="54" width="160" height="30" rx="5" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.2"/>
+<text x="120" y="74" font-size="13" fill="#1F2937" text-anchor="middle">input</text>
+<line x1="120" y1="84" x2="120" y2="101" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M267.4,51.6 L268.6,50.4 L304.6,50.4 L304.6,86.4 L303.4,87.6" fill="#ECECFE" stroke="#6667F4" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M303.4,51.6 L304.6,50.4" fill="none" stroke="#6667F4" stroke-width="1.2"/>
+<rect x="267.4" y="51.6" width="36" height="36" fill="#ECECFE" stroke="#6667F4" stroke-width="1.6"/>
+<text x="350" y="74" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">1 × 12 × 12</text>
+<rect x="40" y="104" width="160" height="30" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="120" y="124" font-size="13" fill="#1F2937" text-anchor="middle" font-weight="600">Conv 3x3, 8</text>
+<line x1="120" y1="134" x2="120" y2="151" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M263.2,105.8 L272.8,96.2 L308.8,96.2 L308.8,132.2 L299.2,141.8" fill="#ECECFE" stroke="#6667F4" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M299.2,105.8 L308.8,96.2" fill="none" stroke="#6667F4" stroke-width="1.2"/>
+<rect x="263.2" y="105.8" width="36" height="36" fill="#ECECFE" stroke="#6667F4" stroke-width="1.6"/>
+<text x="350" y="124" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">8 × 12 × 12</text>
+<text x="610" y="124" font-size="14" fill="#1F2937" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="600">80</text>
+<rect x="40" y="154" width="160" height="30" rx="5" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.2"/>
+<text x="120" y="174" font-size="13" fill="#1F2937" text-anchor="middle">ReLU, MaxPool</text>
+<line x1="120" y1="184" x2="120" y2="201" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M272.2,164.8 L281.8,155.2 L299.8,155.2 L299.8,173.2 L290.2,182.8" fill="#ECECFE" stroke="#6667F4" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M290.2,164.8 L299.8,155.2" fill="none" stroke="#6667F4" stroke-width="1.2"/>
+<rect x="272.2" y="164.8" width="18" height="18" fill="#ECECFE" stroke="#6667F4" stroke-width="1.6"/>
+<text x="350" y="174" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">8 × 6 × 6</text>
+<rect x="40" y="204" width="160" height="30" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="120" y="224" font-size="13" fill="#1F2937" text-anchor="middle" font-weight="600">Conv 3x3, 16</text>
+<line x1="120" y1="234" x2="120" y2="251" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M267.4,219.6 L286.6,200.4 L304.6,200.4 L304.6,218.4 L285.4,237.6" fill="#ECECFE" stroke="#6667F4" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M285.4,219.6 L304.6,200.4" fill="none" stroke="#6667F4" stroke-width="1.2"/>
+<rect x="267.4" y="219.6" width="18" height="18" fill="#ECECFE" stroke="#6667F4" stroke-width="1.6"/>
+<text x="350" y="224" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">16 × 6 × 6</text>
+<text x="610" y="224" font-size="14" fill="#1F2937" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="600">1,168</text>
+<rect x="40" y="254" width="160" height="30" rx="5" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.2"/>
+<text x="120" y="274" font-size="13" fill="#1F2937" text-anchor="middle">ReLU, MaxPool</text>
+<line x1="120" y1="284" x2="120" y2="301" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M271.9,274.1 L291.1,254.9 L300.1,254.9 L300.1,263.9 L280.9,283.1" fill="#ECECFE" stroke="#6667F4" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M280.9,274.1 L300.1,254.9" fill="none" stroke="#6667F4" stroke-width="1.2"/>
+<rect x="271.9" y="274.1" width="9" height="9" fill="#ECECFE" stroke="#6667F4" stroke-width="1.6"/>
+<text x="350" y="274" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">16 × 3 × 3</text>
+<rect x="40" y="304" width="160" height="30" rx="5" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.2"/>
+<text x="120" y="324" font-size="13" fill="#1F2937" text-anchor="middle">Flatten</text>
+<line x1="120" y1="334" x2="120" y2="351" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="283" y="301" width="6" height="36" fill="#ECECFE" stroke="#6667F4" stroke-width="1.6"/>
+<text x="350" y="324" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">144</text>
+<rect x="40" y="354" width="160" height="30" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="120" y="374" font-size="13" fill="#1F2937" text-anchor="middle" font-weight="600">Linear</text>
+<rect x="283" y="368.5" width="6" height="2" fill="#ECECFE" stroke="#6667F4" stroke-width="1.6"/>
+<text x="350" y="374" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">4</text>
+<text x="610" y="374" font-size="14" fill="#1F2937" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="600">580</text>
+</svg>

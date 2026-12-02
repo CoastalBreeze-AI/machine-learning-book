@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="232" viewBox="0 0 640 232" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Contours of the loss before and after standardizing the features. With raw features, condition number about 51,000, the contours are long, narrow ellipses: the gradient points across the narrow valley, so gradient descent zigzags and progress along the valley is slow. With standardized features, condition number about 1, the contours are circles and the gradient points at the minimum.">
+<title>Contours before and after standardizing</title>
+<rect width="640" height="232" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+  <marker id="arrowSmall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<text x="200" y="24" font-size="13" fill="#1F2937" text-anchor="middle" font-weight="600">raw features (κ ≈ 51,000)</text>
+<text x="520" y="24" font-size="13" fill="#1F2937" text-anchor="middle" font-weight="600">standardized (κ ≈ 1)</text>
+<ellipse cx="200.0" cy="104.0" rx="60.0" ry="12.0" fill="none" stroke="#9CA3AF" stroke-width="1.2"/>
+<ellipse cx="200.0" cy="104.0" rx="120.0" ry="24.0" fill="none" stroke="#9CA3AF" stroke-width="1.2"/>
+<ellipse cx="200.0" cy="104.0" rx="180.0" ry="36.0" fill="none" stroke="#6B7280" stroke-width="1.2"/>
+<line x1="44" y1="86.04" x2="59.6" y2="120.882" stroke="#6667F4" stroke-width="2.2" marker-end="url(#arrowSmall)"/>
+<line x1="59.6" y1="120.882" x2="73.64" y2="88.1306" stroke="#6667F4" stroke-width="2.2" marker-end="url(#arrowSmall)"/>
+<line x1="73.64" y1="88.1306" x2="86.276" y2="118.917" stroke="#6667F4" stroke-width="2.2" marker-end="url(#arrowSmall)"/>
+<line x1="86.276" y1="118.917" x2="97.6484" y2="89.9778" stroke="#6667F4" stroke-width="2.2" marker-end="url(#arrowSmall)"/>
+<line x1="97.6484" y1="89.9778" x2="107.884" y2="117.181" stroke="#6667F4" stroke-width="2.2" marker-end="url(#arrowSmall)"/>
+<line x1="107.884" y1="117.181" x2="117.095" y2="91.61" stroke="#6667F4" stroke-width="2.2" marker-end="url(#arrowSmall)"/>
+<line x1="117.095" y1="91.61" x2="125.386" y2="115.647" stroke="#6667F4" stroke-width="2.2" marker-end="url(#arrowSmall)"/>
+<circle cx="44.0" cy="86.0" r="5" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="200.0" cy="104.0" r="5" fill="#1F2937"/>
+<text x="200" y="176" font-size="13" fill="#6B7280" text-anchor="middle">gradient points across the narrow</text>
+<text x="200" y="195" font-size="13" fill="#6B7280" text-anchor="middle">valley; progress along it is slow</text>
+<ellipse cx="520.0" cy="104.0" rx="20.0" ry="20.0" fill="none" stroke="#9CA3AF" stroke-width="1.2"/>
+<ellipse cx="520.0" cy="104.0" rx="40.0" ry="40.0" fill="none" stroke="#9CA3AF" stroke-width="1.2"/>
+<ellipse cx="520.0" cy="104.0" rx="60.0" ry="60.0" fill="none" stroke="#6B7280" stroke-width="1.2"/>
+<line x1="474.037" y1="65.4327" x2="515" y2="99.8" stroke="#6667F4" stroke-width="2.4" marker-end="url(#arrowSmall)"/>
+<circle cx="474.0" cy="65.4" r="5" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="520.0" cy="104.0" r="5" fill="#1F2937"/>
+<text x="520" y="186" font-size="13" fill="#6B7280" text-anchor="middle">gradient points</text>
+<text x="520" y="205" font-size="13" fill="#6B7280" text-anchor="middle">at the minimum</text>
+</svg>

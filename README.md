@@ -11,6 +11,7 @@ This repository matches the **first printing, 2026**. Corrections are listed in 
 | `tinyml/` | The complete library: 24 modules and an empty `__init__.py`. Each module is the concatenation of its listings, in chapter order (Appendix A, Table A.1) |
 | `tests/` | The library's tests, one file per chapter from 3 to 16 (Appendix A, Section A.4) |
 | `labs/` | Each chapter's lab listings that aren't module code, as one runnable script per chapter, generated from the chapter. `ch13_sort_lab.py` is the script the chapter calls `sort_lab.py` |
+| `diagrams/` | The book's 18 diagrams as SVG files, one per figure (`chNN/figNN_MM.svg` is Figure N.M). They're part of the book, not the code: see License below |
 | `CHECKSUMS.txt` | The SHA-256 hash of every file in `tinyml/` |
 | `ERRATA.md` | Corrections to the book and the code |
 
@@ -53,4 +54,4 @@ The solutions manual, the graded labs and their reference solutions, exam materi
 
 ## License
 
-The code in this repository is released under the [MIT License](LICENSE), copyright 2026 Kevin A. Lee. The book's text is not covered by that license; it remains under the book's copyright, all rights reserved.
+The code in this repository is released under the [MIT License](LICENSE), copyright 2026 Kevin A. Lee. The book's text is not covered by that license; it remains under the book's copyright, all rights reserved. The diagrams in `diagrams/` are part of the book too: they are copyright 2026 Kevin A. Lee, all rights reserved, and not covered by the MIT License.

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The hinge, logistic, and 0-1 losses plotted against the margin m = y f(x), from -2 to 3. The hinge loss, max(0, 1 - m), falls linearly and is exactly zero for m of 1 or more. The logistic loss, log2(1 + e^(-m)), falls smoothly and never reaches zero. The 0-1 loss is 1 if m is below 0, else 0.">
+<title>Hinge, logistic, and 0-1 losses</title>
+<rect width="640" height="300" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<line x1="70" y1="240" x2="408" y2="240" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="70" y1="240" x2="70" y2="29.4" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="70" y1="240" x2="70" y2="245" stroke="#1F2937" stroke-width="1.2"/>
+<text x="70" y="260" font-size="12" fill="#6B7280" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">−2</text>
+<line x1="134" y1="240" x2="134" y2="245" stroke="#1F2937" stroke-width="1.2"/>
+<text x="134" y="260" font-size="12" fill="#6B7280" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">−1</text>
+<line x1="198" y1="240" x2="198" y2="245" stroke="#1F2937" stroke-width="1.2"/>
+<text x="198" y="260" font-size="12" fill="#6B7280" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">0</text>
+<line x1="262" y1="240" x2="262" y2="245" stroke="#1F2937" stroke-width="1.2"/>
+<text x="262" y="260" font-size="12" fill="#6B7280" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">1</text>
+<line x1="326" y1="240" x2="326" y2="245" stroke="#1F2937" stroke-width="1.2"/>
+<text x="326" y="260" font-size="12" fill="#6B7280" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">2</text>
+<line x1="390" y1="240" x2="390" y2="245" stroke="#1F2937" stroke-width="1.2"/>
+<text x="390" y="260" font-size="12" fill="#6B7280" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">3</text>
+<line x1="65" y1="240" x2="70" y2="240" stroke="#1F2937" stroke-width="1.2"/>
+<text x="60" y="244" font-size="12" fill="#6B7280" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace">0</text>
+<line x1="65" y1="178" x2="70" y2="178" stroke="#1F2937" stroke-width="1.2"/>
+<text x="60" y="182" font-size="12" fill="#6B7280" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace">1</text>
+<line x1="65" y1="116" x2="70" y2="116" stroke="#1F2937" stroke-width="1.2"/>
+<text x="60" y="120" font-size="12" fill="#6B7280" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace">2</text>
+<line x1="65" y1="54" x2="70" y2="54" stroke="#1F2937" stroke-width="1.2"/>
+<text x="60" y="58" font-size="12" fill="#6B7280" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace">3</text>
+<text x="70" y="21.4" font-size="13" fill="#1F2937" text-anchor="middle">loss</text>
+<text x="394" y="280" font-size="13" fill="#1F2937" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace">m = y f(x)</text>
+<line x1="198" y1="240" x2="198" y2="41.6" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M70,178 L198,178 M198,238.5 L390,238.5" fill="none" stroke="#9CA3AF" stroke-width="3"/>
+<circle cx="198" cy="178" r="3.5" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M70.0,49.8 L71.6,51.7 L73.2,53.7 L74.8,55.6 L76.4,57.6 L78.0,59.5 L79.6,61.5 L81.2,63.4 L82.8,65.3 L84.4,67.2 L86.0,69.1 L87.6,71.0 L89.2,72.9 L90.8,74.8 L92.4,76.7 L94.0,78.6 L95.6,80.4 L97.2,82.3 L98.8,84.1 L100.4,86.0 L102.0,87.8 L103.6,89.6 L105.2,91.5 L106.8,93.3 L108.4,95.1 L110.0,96.8 L111.6,98.6 L113.2,100.4 L114.8,102.2 L116.4,103.9 L118.0,105.7 L119.6,107.4 L121.2,109.1 L122.8,110.8 L124.4,112.5 L126.0,114.2 L127.6,115.9 L129.2,117.6 L130.8,119.2 L132.4,120.9 L134.0,122.5 L135.6,124.2 L137.2,125.8 L138.8,127.4 L140.4,129.0 L142.0,130.6 L143.6,132.1 L145.2,133.7 L146.8,135.2 L148.4,136.8 L150.0,138.3 L151.6,139.8 L153.2,141.3 L154.8,142.8 L156.4,144.3 L158.0,145.7 L159.6,147.2 L161.2,148.6 L162.8,150.1 L164.4,151.5 L166.0,152.9 L167.6,154.3 L169.2,155.6 L170.8,157.0 L172.4,158.3 L174.0,159.7 L175.6,161.0 L177.2,162.3 L178.8,163.6 L180.4,164.9 L182.0,166.1 L183.6,167.4 L185.2,168.6 L186.8,169.8 L188.4,171.0 L190.0,172.2 L191.6,173.4 L193.2,174.6 L194.8,175.7 L196.4,176.9 L198.0,178.0 L199.6,179.1 L201.2,180.2 L202.8,181.3 L204.4,182.4 L206.0,183.4 L207.6,184.5 L209.2,185.5 L210.8,186.5 L212.4,187.5 L214.0,188.5 L215.6,189.5 L217.2,190.4 L218.8,191.4 L220.4,192.3 L222.0,193.2 L223.6,194.1 L225.2,195.0 L226.8,195.9 L228.4,196.7 L230.0,197.6 L231.6,198.4 L233.2,199.3 L234.8,200.1 L236.4,200.9 L238.0,201.7 L239.6,202.4 L241.2,203.2 L242.8,203.9 L244.4,204.7 L246.0,205.4 L247.6,206.1 L249.2,206.8 L250.8,207.5 L252.4,208.2 L254.0,208.8 L255.6,209.5 L257.2,210.1 L258.8,210.8 L260.4,211.4 L262.0,212.0 L263.6,212.6 L265.2,213.2 L266.8,213.7 L268.4,214.3 L270.0,214.9 L271.6,215.4 L273.2,215.9 L274.8,216.5 L276.4,217.0 L278.0,217.5 L279.6,218.0 L281.2,218.4 L282.8,218.9 L284.4,219.4 L286.0,219.8 L287.6,220.3 L289.2,220.7 L290.8,221.2 L292.4,221.6 L294.0,222.0 L295.6,222.4 L297.2,222.8 L298.8,223.2 L300.4,223.6 L302.0,223.9 L303.6,224.3 L305.2,224.6 L306.8,225.0 L308.4,225.3 L310.0,225.7 L311.6,226.0 L313.2,226.3 L314.8,226.6 L316.4,226.9 L318.0,227.2 L319.6,227.5 L321.2,227.8 L322.8,228.1 L324.4,228.4 L326.0,228.6 L327.6,228.9 L329.2,229.2 L330.8,229.4 L332.4,229.7 L334.0,229.9 L335.6,230.1 L337.2,230.4 L338.8,230.6 L340.4,230.8 L342.0,231.0 L343.6,231.2 L345.2,231.5 L346.8,231.7 L348.4,231.9 L350.0,232.0 L351.6,232.2 L353.2,232.4 L354.8,232.6 L356.4,232.8 L358.0,232.9 L359.6,233.1 L361.2,233.3 L362.8,233.4 L364.4,233.6 L366.0,233.7 L367.6,233.9 L369.2,234.0 L370.8,234.2 L372.4,234.3 L374.0,234.5 L375.6,234.6 L377.2,234.7 L378.8,234.8 L380.4,235.0 L382.0,235.1 L383.6,235.2 L385.2,235.3 L386.8,235.4 L388.4,235.5 L390.0,235.7" fill="none" stroke="#1F2937" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+<path d="M70,54 L262,240 L390,240" fill="none" stroke="#6667F4" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="262" cy="240" r="5" fill="#6667F4"/>
+<path d="M310,194 C292,200 274,212 266,230" fill="none" stroke="#6667F4" stroke-width="1.4" marker-end="url(#arrowAccent)"/>
+<text x="314" y="184" font-size="12" fill="#4B4FD1" font-weight="600">hinge is exactly</text>
+<text x="314" y="199" font-size="12" fill="#4B4FD1" font-weight="600">zero for m ≥ 1</text>
+<path d="M452,44 L478,44" fill="none" stroke="#6667F4" stroke-width="3.2"/>
+<text x="488" y="49" font-size="13" fill="#4B4FD1" font-weight="600">hinge</text>
+<text x="488" y="68" font-size="13" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">max(0, 1 − m)</text>
+<path d="M452,94 L478,94" fill="none" stroke="#1F2937" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+<text x="488" y="99" font-size="13" fill="#1F2937" font-weight="600">logistic</text>
+<text x="488" y="118" font-size="13" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">log<tspan font-size="11" dy="4">2</tspan><tspan dy="-4">(1 + e</tspan><tspan font-size="11" dy="-6">−m</tspan><tspan dy="6">)</tspan></text>
+<path d="M452,144 L478,144" fill="none" stroke="#9CA3AF" stroke-width="3"/>
+<text x="488" y="149" font-size="13" fill="#1F2937" font-weight="600">0-1</text>
+<text x="488" y="168" font-size="13" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">1 if m &lt; 0, else 0</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="One output of a 3 by 3 convolution. A 3 by 3 patch of the 5 by 5 input X, with entries a to i, is multiplied element by element by the kernel K, whose rows are each 1, 0, -1, and summed to give the output y at the matching position of the 3 by 3 output Y: y = (a + d + g) - (c + f + i) + bias. The same 9 weights are used at every one of the 9 output positions.">
+<title>One step of a convolution</title>
+<rect width="640" height="300" fill="#FFFFFF"/>
+<text x="110" y="34" font-size="13" fill="#6B7280" text-anchor="middle">input X (5 × 5)</text>
+<rect x="30" y="52" width="160" height="160" fill="#F3F4F6"/>
+<rect x="62" y="84" width="96" height="96" fill="#ECECFE"/>
+<line x1="30" y1="84" x2="190" y2="84" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="62" y1="52" x2="62" y2="212" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="30" y1="116" x2="190" y2="116" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="94" y1="52" x2="94" y2="212" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="30" y1="148" x2="190" y2="148" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="126" y1="52" x2="126" y2="212" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="30" y1="180" x2="190" y2="180" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="158" y1="52" x2="158" y2="212" stroke="#9CA3AF" stroke-width="1"/>
+<rect x="30" y="52" width="160" height="160" fill="none" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="62" y="84" width="96" height="96" fill="none" stroke="#6667F4" stroke-width="2.6"/>
+<text x="78" y="105" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">a</text>
+<text x="110" y="105" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">b</text>
+<text x="142" y="105" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">c</text>
+<text x="78" y="137" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">d</text>
+<text x="110" y="137" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">e</text>
+<text x="142" y="137" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">f</text>
+<text x="78" y="169" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">g</text>
+<text x="110" y="169" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">h</text>
+<text x="142" y="169" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">i</text>
+<text x="310" y="34" font-size="13" fill="#6B7280" text-anchor="middle">kernel K (3 × 3)</text>
+<rect x="262" y="84" width="96" height="96" fill="#F3F4F6"/>
+<line x1="262" y1="116" x2="358" y2="116" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="294" y1="84" x2="294" y2="180" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="262" y1="148" x2="358" y2="148" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="326" y1="84" x2="326" y2="180" stroke="#9CA3AF" stroke-width="1"/>
+<rect x="262" y="84" width="96" height="96" fill="none" stroke="#1F2937" stroke-width="1.2"/>
+<text x="278" y="105" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">1</text>
+<text x="310" y="105" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">0</text>
+<text x="342" y="105" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">−1</text>
+<text x="278" y="137" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">1</text>
+<text x="310" y="137" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">0</text>
+<text x="342" y="137" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">−1</text>
+<text x="278" y="169" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">1</text>
+<text x="310" y="169" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">0</text>
+<text x="342" y="169" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">−1</text>
+<text x="496" y="34" font-size="13" fill="#6B7280" text-anchor="middle">output Y (3 × 3)</text>
+<rect x="448" y="84" width="96" height="96" fill="#F3F4F6"/>
+<rect x="480" y="116" width="32" height="32" fill="#ECECFE"/>
+<line x1="448" y1="116" x2="544" y2="116" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="480" y1="84" x2="480" y2="180" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="448" y1="148" x2="544" y2="148" stroke="#9CA3AF" stroke-width="1"/>
+<line x1="512" y1="84" x2="512" y2="180" stroke="#9CA3AF" stroke-width="1"/>
+<rect x="448" y="84" width="96" height="96" fill="none" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="480" y="116" width="32" height="32" fill="none" stroke="#6667F4" stroke-width="2.6"/>
+<text x="496" y="137" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">y</text>
+<text x="222" y="138" font-size="24" fill="#1F2937" text-anchor="middle">⊗</text>
+<text x="405" y="138" font-size="24" fill="#1F2937" text-anchor="middle">=</text>
+<text x="320" y="238" font-size="15" fill="#4B4FD1" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="600">y = (a + d + g) − (c + f + i) + bias</text>
+<text x="320" y="272" font-size="13" fill="#1F2937" text-anchor="middle">The same 9 weights are used at every one of the 9 output positions.</text>
+</svg>

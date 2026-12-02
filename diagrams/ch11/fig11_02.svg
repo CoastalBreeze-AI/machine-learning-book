@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="364" viewBox="0 0 640 364" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The computational graph of L = (tanh(xw + b) - y) squared. x and w enter a multiply node giving u; u and b enter an add node giving a; tanh gives h; h minus y gives r; squaring r gives L. The forward pass computes u, a, h, r, L from left to right. The backward pass starts from L-bar = 1 and works right to left: r-bar = 2r times L-bar, h-bar = r-bar, a-bar = (1 - h squared) times h-bar, u-bar = a-bar, b-bar = a-bar, w-bar = x times u-bar, and x-bar = w times u-bar.">
+<title>A computational graph and its backward pass</title>
+<rect width="640" height="364" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<line x1="30" y1="40" x2="604" y2="40" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="317" y="30" font-size="13" fill="#1F2937" text-anchor="middle">forward: compute u, a, h, r, L from left to right</text>
+<line x1="47" y1="80" x2="73" y2="103" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="47" y1="140" x2="73" y2="117" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="104" y1="110" x2="120" y2="110" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="157" y1="110" x2="173" y2="110" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="157" y1="166" x2="180" y2="122" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="209" y1="110" x2="224" y2="110" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="261" y1="110" x2="276" y2="110" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="329" y1="110" x2="344" y2="110" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="381" y1="110" x2="397" y2="110" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="381" y1="166" x2="404" y2="122" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="432" y1="110" x2="448" y2="110" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="485" y1="110" x2="498" y2="110" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="547" y1="110" x2="564" y2="110" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="13" y="66" width="34" height="28" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="30" y="85" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">x</text>
+<rect x="13" y="126" width="34" height="28" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="30" y="145" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">w</text>
+<ellipse cx="88" cy="110" rx="16" ry="16" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/>
+<text x="88" y="115" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">*</text>
+<rect x="123" y="96" width="34" height="28" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="140" y="115" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">u</text>
+<rect x="123" y="152" width="34" height="28" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="140" y="171" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">b</text>
+<ellipse cx="192" cy="110" rx="16" ry="16" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/>
+<text x="192" y="115" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">+</text>
+<rect x="227" y="96" width="34" height="28" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="244" y="115" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">a</text>
+<ellipse cx="304" cy="110" rx="25" ry="16" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/>
+<text x="304" y="115" font-size="13" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">tanh</text>
+<rect x="347" y="96" width="34" height="28" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="364" y="115" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">h</text>
+<rect x="347" y="152" width="34" height="28" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="364" y="171" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">y</text>
+<ellipse cx="416" cy="110" rx="16" ry="16" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/>
+<text x="416" y="115" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">-</text>
+<rect x="451" y="96" width="34" height="28" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="468" y="115" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">r</text>
+<ellipse cx="524" cy="110" rx="23" ry="16" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/>
+<text x="524" y="115" font-size="13" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">**2</text>
+<rect x="567" y="96" width="34" height="28" rx="5" fill="#ECECFE" stroke="#6667F4" stroke-width="2.2"/>
+<text x="584" y="115" font-size="15" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">L</text>
+<line x1="604" y1="200" x2="30" y2="200" stroke="#6667F4" stroke-width="2.6" marker-end="url(#arrowAccent)"/>
+<text x="317" y="222" font-size="13" fill="#4B4FD1" text-anchor="middle" font-weight="600">backward: from right to left</text>
+<text x="170" y="254" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace"><tspan text-decoration="overline">L</tspan> = 1</text>
+<text x="170" y="277" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace"><tspan text-decoration="overline">r</tspan> = 2r * <tspan text-decoration="overline">L</tspan></text>
+<text x="320" y="277" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace"><tspan text-decoration="overline">h</tspan> = <tspan text-decoration="overline">r</tspan></text>
+<text x="170" y="300" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace"><tspan text-decoration="overline">a</tspan> = (1 - h²) * <tspan text-decoration="overline">h</tspan></text>
+<text x="170" y="323" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace"><tspan text-decoration="overline">u</tspan> = <tspan text-decoration="overline">a</tspan>,  <tspan text-decoration="overline">b</tspan> = <tspan text-decoration="overline">a</tspan></text>
+<text x="170" y="346" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace"><tspan text-decoration="overline">w</tspan> = x * <tspan text-decoration="overline">u</tspan>,  <tspan text-decoration="overline">x</tspan> = w * <tspan text-decoration="overline">u</tspan></text>
+</svg>

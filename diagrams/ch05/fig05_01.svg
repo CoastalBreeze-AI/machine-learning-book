@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="312" viewBox="0 0 640 312" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The L2 and L1 constraint regions, each with elliptical contours of the squared error around the least-squares solution. The L2 region is a disk; the smallest contour that reaches it touches it at a point where both w1 and w2 are nonzero. The L1 region is a diamond with corners on the axes; the contour touches it at the corner on the w2 axis, where w1 = 0.">
+<title>The L2 and L1 constraint regions</title>
+<rect width="640" height="312" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+</defs>
+<circle cx="150" cy="196" r="55" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.4"/>
+<line x1="40" y1="196" x2="270" y2="196" stroke="#1F2937" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="150" y1="268" x2="150" y2="24" stroke="#1F2937" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="276" y="201" font-size="13" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">w1</text>
+<text x="158" y="32" font-size="13" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">w2</text>
+<ellipse cx="216.0" cy="141.0" rx="26.5" ry="14.8" fill="none" stroke="#9CA3AF" stroke-width="1.2" transform="rotate(35.00 216.0 141.0)"/>
+<ellipse cx="216.0" cy="141.0" rx="41.0" ry="22.9" fill="none" stroke="#9CA3AF" stroke-width="1.2" transform="rotate(35.00 216.0 141.0)"/>
+<ellipse cx="216.0" cy="141.0" rx="53.0" ry="29.6" fill="none" stroke="#1F2937" stroke-width="1.6" transform="rotate(35.00 216.0 141.0)"/>
+<circle cx="216.0" cy="141.0" r="5" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="188.1" cy="156.3" r="7" fill="#6667F4" stroke="#FFFFFF" stroke-width="2"/>
+<text x="150" y="292" font-size="13" fill="#1F2937" text-anchor="middle" font-weight="600">L2 region (ridge)</text>
+<line x1="270" y1="130" x2="223" y2="139" stroke="#6B7280" stroke-width="1"/>
+<line x1="140" y1="108" x2="182.062" y2="151.298" stroke="#6667F4" stroke-width="1.2"/>
+<text x="274" y="130" font-size="12" fill="#6B7280">least-squares</text>
+<text x="274" y="146" font-size="12" fill="#6B7280">solution</text>
+<text x="136" y="100" font-size="12" fill="#4B4FD1" text-anchor="end" font-weight="600">contact, with w1</text>
+<text x="136" y="116" font-size="12" fill="#4B4FD1" text-anchor="end" font-weight="600">and w2 nonzero</text>
+<path d="M450,141 L505,196 L450,251 L395,196 z" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="340" y1="196" x2="570" y2="196" stroke="#1F2937" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="450" y1="268" x2="450" y2="24" stroke="#1F2937" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="576" y="201" font-size="13" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">w1</text>
+<text x="458" y="32" font-size="13" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">w2</text>
+<ellipse cx="477.5" cy="113.5" rx="34.4" ry="19.2" fill="none" stroke="#9CA3AF" stroke-width="1.2" transform="rotate(35.00 477.5 113.5)"/>
+<ellipse cx="477.5" cy="113.5" rx="53.3" ry="29.8" fill="none" stroke="#9CA3AF" stroke-width="1.2" transform="rotate(35.00 477.5 113.5)"/>
+<ellipse cx="477.5" cy="113.5" rx="68.8" ry="38.5" fill="none" stroke="#1F2937" stroke-width="1.6" transform="rotate(35.00 477.5 113.5)"/>
+<circle cx="477.5" cy="113.5" r="5" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="450.0" cy="141.0" r="7" fill="#6667F4" stroke="#FFFFFF" stroke-width="2"/>
+<text x="450" y="292" font-size="13" fill="#1F2937" text-anchor="middle" font-weight="600">L1 region (lasso)</text>
+<line x1="546" y1="100" x2="484.5" y2="111.5" stroke="#6B7280" stroke-width="1"/>
+<line x1="402" y1="104" x2="444.013" y2="136.013" stroke="#6667F4" stroke-width="1.2"/>
+<text x="550" y="100" font-size="12" fill="#6B7280">least-squares</text>
+<text x="550" y="116" font-size="12" fill="#6B7280">solution</text>
+<text x="398" y="96" font-size="12" fill="#4B4FD1" text-anchor="end" font-weight="600">contact at a corner,</text>
+<text x="398" y="112" font-size="12" fill="#4B4FD1" text-anchor="end" font-weight="600">where w1 = 0</text>
+</svg>

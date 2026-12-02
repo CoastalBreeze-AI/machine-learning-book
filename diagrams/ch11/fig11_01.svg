@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The XOR problem. The points (0,0) and (1,1) are class -1, and (0,1) and (1,0) are class +1, at opposite corners of a square. Any line that puts both + points on one side also puts at least one o point with them.">
+<title>The XOR problem</title>
+<rect width="640" height="236" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+</defs>
+<line x1="76" y1="194" x2="264" y2="194" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="90" y1="208" x2="90" y2="20" stroke="#1F2937" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="270" y="199" font-size="14" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">x1</text>
+<text x="90" y="12" font-size="14" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">x2</text>
+<text x="90" y="228" font-size="13" fill="#6B7280" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">0</text>
+<text x="66" y="199" font-size="13" fill="#6B7280" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace">0</text>
+<text x="214" y="228" font-size="13" fill="#6B7280" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">1</text>
+<text x="66" y="75" font-size="13" fill="#6B7280" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace">1</text>
+<line x1="214" y1="194" x2="214" y2="70" stroke="#D1D5DB" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="90" y1="70" x2="214" y2="70" stroke="#D1D5DB" stroke-width="1.2" stroke-dasharray="4 4"/>
+<circle cx="90" cy="194" r="10" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="214" cy="70" r="10" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="90" cy="70" r="13" fill="#6667F4"/><path d="M83,70 L97,70 M90,63 L90,77" stroke="#FFFFFF" stroke-width="2.6"/>
+<circle cx="214" cy="194" r="13" fill="#6667F4"/><path d="M207,194 L221,194 M214,187 L214,201" stroke="#FFFFFF" stroke-width="2.6"/>
+<circle cx="340" cy="62" r="10" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="360" y="67" font-size="13" fill="#1F2937">class −1:  (0,0) and (1,1)</text>
+<circle cx="340" cy="94" r="13" fill="#6667F4"/><path d="M333,94 L347,94 M340,87 L340,101" stroke="#FFFFFF" stroke-width="2.6"/>
+<text x="360" y="99" font-size="13" fill="#4B4FD1" font-weight="600">class +1:  (0,1) and (1,0)</text>
+<text x="330" y="144" font-size="13" fill="#1F2937">Any line that puts both + points</text>
+<text x="330" y="163" font-size="13" fill="#1F2937">on one side also puts at least one</text>
+<text x="330" y="182" font-size="13" fill="#1F2937">o point with them.</text>
+</svg>
