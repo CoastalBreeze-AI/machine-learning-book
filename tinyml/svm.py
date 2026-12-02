@@ -44,10 +44,12 @@ def smo(K, y, C, tol=1e-3, max_iter=100_000):
     """
     n = len(y)
     alpha = np.zeros(n)
-    G = -np.ones(n)  # gradient of the dual objective, Q @ alpha - 1
+    # gradient of the dual objective, Q @ alpha - 1
+    G = -np.ones(n)
     diag = np.diag(K)
     for it in range(max_iter):
-        # Indices that may move "up" (in the direction of y) or "down".
+        # Indices that may move "up" (in the direction of y) or
+        # "down".
         up = ((y > 0) & (alpha < C)) | ((y < 0) & (alpha > 0))
         low = ((y > 0) & (alpha > 0)) | ((y < 0) & (alpha < C))
         score = -y * G
@@ -55,19 +57,22 @@ def smo(K, y, C, tol=1e-3, max_iter=100_000):
         m, M = score[i], score[low].min()
         if m - M < tol:  # the KKT conditions hold to within tol
             break
-        # Second-order choice of j: the largest guaranteed decrease.
+        # Second-order choice of j: the largest guaranteed
+        # decrease.
         candidates = np.flatnonzero(low & (score < m))
         curv = np.maximum(diag[i] + diag[candidates] - 2 * K[i, candidates], 1e-12)
         gap = m - score[candidates]
         j = candidates[np.argmax(gap ** 2 / curv)]
         eta = max(diag[i] + diag[j] - 2 * K[i, j], 1e-12)
-        t = (m - score[j]) / eta  # unconstrained step along the pair
+        # unconstrained step along the pair
+        t = (m - score[j]) / eta
         # Clip t so that both alphas stay inside the box [0, C].
         t = min(t, C - alpha[i] if y[i] > 0 else alpha[i])
         t = min(t, alpha[j] if y[j] > 0 else C - alpha[j])
         alpha[i] += y[i] * t
         alpha[j] -= y[j] * t
-        G += t * y * (K[i] - K[j])  # K is symmetric; rows are fast to read
+        # K is symmetric; rows are fast to read
+        G += t * y * (K[i] - K[j])
     score = -y * G
     free = (alpha > 1e-8) & (alpha < C - 1e-8)
     b = score[free].mean() if free.any() else (m + M) / 2
@@ -99,13 +104,16 @@ class KernelSVM(Estimator):
             raise ValueError("KernelSVM handles two classes only")
         signs = np.where(y == self.classes_[1], 1.0, -1.0)
         self.kernel_ = make_kernel(self.kernel, self.gamma, self.degree, self.coef0)
-        K = self.kernel_(X, X)  # n x n: fine for a few thousand rows
+        # n x n: fine for a few thousand rows
+        K = self.kernel_(X, X)
         alpha, self.intercept_, self.n_iter_ = smo(K, signs, self.C,
                                                    self.tol, self.max_iter)
-        support = alpha > 1e-8  # only these points affect predictions
+        # only these points affect predictions
+        support = alpha > 1e-8
         self.support_ = np.flatnonzero(support)
         self.support_vectors_ = X[support]
-        self.dual_coef_ = alpha[support] * signs[support]  # alpha_i * y_i
+        # alpha_i * y_i
+        self.dual_coef_ = alpha[support] * signs[support]
         return self
 
     def decision_function(self, X):

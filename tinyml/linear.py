@@ -115,7 +115,8 @@ class Ridge(Estimator):
         x_mean, y_mean = X.mean(axis=0), y.mean()
         Xc, yc = X - x_mean, y - y_mean
         A = Xc.T @ Xc + self.alpha * np.eye(X.shape[1])
-        # lstsq rather than solve, so alpha=0 still works when columns are
+        # lstsq rather than solve, so alpha=0 still works when
+        # columns are
         # collinear (it then returns the minimum-norm solution).
         self.coef_ = np.linalg.lstsq(A, Xc.T @ yc, rcond=None)[0]
         self.intercept_ = y_mean - x_mean @ self.coef_
@@ -150,12 +151,14 @@ class Lasso(Estimator):
         Xc = X - x_mean
         col_sq = (Xc ** 2).sum(axis=0) / n
         w = np.zeros(d)
-        residual = y - y_mean  # y - Xw - b, kept up to date as w changes
+        # y - Xw - b, kept up to date as w changes
+        residual = y - y_mean
         for sweep in range(self.n_iter):
             largest_change = 0.0
             for j in range(d):
                 if col_sq[j] == 0:
-                    continue  # a constant column carries no information
+                    # a constant column carries no information
+                    continue
                 old = w[j]
                 rho = Xc[:, j] @ residual / n + col_sq[j] * old
                 w[j] = soft_threshold(rho, self.alpha) / col_sq[j]
@@ -206,10 +209,12 @@ class LogisticRegression(Estimator):
         t = (y == self.classes_[1]).astype(float)
         n, d = X.shape
         alpha = self.alpha if self.C is None else 1.0 / (self.C * n)
-        A = np.column_stack([np.ones(n), X])  # column 0 is the intercept
+        # column 0 is the intercept
+        A = np.column_stack([np.ones(n), X])
         penalty = alpha * np.r_[0.0, np.ones(d)]
 
-        def objective(theta):  # log(1 + e^z) - t*z is the log loss
+        # log(1 + e^z) - t*z is the log loss
+        def objective(theta):
             z = A @ theta
             return np.mean(np.logaddexp(0.0, z) - t * z) + 0.5 * penalty @ theta ** 2
 
@@ -219,10 +224,13 @@ class LogisticRegression(Estimator):
             gradient = A.T @ (p - t) / n + penalty * theta
             if self.method == "newton":
                 hessian = (A.T * (p * (1 - p))) @ A / n + np.diag(penalty)
-                hessian += 1e-10 * np.eye(d + 1)  # keeps it invertible
+                # keeps it invertible
+                hessian += 1e-10 * np.eye(d + 1)
                 step = np.linalg.solve(hessian, gradient)
-                # A full Newton step can overshoot when the classes are nearly
-                # separable, so halve it until the objective decreases.
+                # A full Newton step can overshoot when the
+                # classes are nearly
+                # separable, so halve it until the objective
+                # decreases.
                 current = objective(theta)
                 while objective(theta - step) > current and np.abs(step).max() > 1e-12:
                     step = step / 2
@@ -272,11 +280,13 @@ class SoftmaxRegression(Estimator):
         X, y = _as_matrix(X), np.asarray(y)
         self.classes_ = np.unique(y)
         n, d = X.shape
-        T = (y[:, None] == self.classes_[None, :]).astype(float)  # one-hot
+        # one-hot
+        T = (y[:, None] == self.classes_[None, :]).astype(float)
         W = np.zeros((d, len(self.classes_)))
         b = np.zeros(len(self.classes_))
         for iteration in range(self.n_iter):
-            G = (softmax(X @ W + b) - T) / n  # gradient of the loss wrt scores
+            # gradient of the loss wrt scores
+            G = (softmax(X @ W + b) - T) / n
             grad_W = X.T @ G + self.alpha * W
             grad_b = G.sum(axis=0)
             W -= self.lr * grad_W

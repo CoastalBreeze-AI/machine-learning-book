@@ -24,8 +24,10 @@ def make_blobs(seed=0):
     centers = np.array([[0.0, 0.0], [5.0, 0.0], [0.0, 5.0], [6.0, 6.0]])
     sizes = [200, 150, 100, 150]
     shapes = [np.eye(2), np.eye(2) * 0.5,
-              np.array([[2.5, 0.0], [0.0, 0.3]]),           # a wide, flat cluster
-              np.array([[1.0, 0.8], [0.8, 1.0]])]           # a tilted cluster
+              # a wide, flat cluster
+              np.array([[2.5, 0.0], [0.0, 0.3]]),
+              # a tilted cluster
+              np.array([[1.0, 0.8], [0.8, 1.0]])]
     X = np.vstack([rng.multivariate_normal(c, s, size=m)
                    for c, s, m in zip(centers, shapes, sizes)])
     labels = np.repeat(np.arange(4), sizes)
@@ -61,8 +63,10 @@ CATEGORICAL = ["contract", "payment_method", "region"]
 table, y = make_churn()
 X_train, X_test, y_train, y_test = train_test_split(table, y, test_size=0.2,
                                                     seed=0, stratify=True)
-encoder = TableEncoder(NUMERIC, ["contract"]).fit(X_train)   # see the text
-Z = encoder.transform(X_train)                               # labels not used
+# see the text
+encoder = TableEncoder(NUMERIC, ["contract"]).fit(X_train)
+# labels not used
+Z = encoder.transform(X_train)
 
 pca = PCA().fit(Z)
 print("features:", encoder.feature_names_)
@@ -76,7 +80,8 @@ for k in range(2, 9):
 
 
 # ---- Listing 10.12 ----
-# Continues Listing 10.11. Churn labels are used only now, after clustering.
+# Continues Listing 10.11. Churn labels are used only now, after
+# clustering.
 km = KMeans(n_clusters=4, n_init=10, seed=0).fit(Z)
 test_segment = km.predict(encoder.transform(X_test))
 

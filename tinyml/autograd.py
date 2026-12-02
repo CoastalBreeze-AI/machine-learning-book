@@ -15,9 +15,11 @@ def unbroadcast(grad, shape):
     that arrives for b has shape (4, 3). Each element of b was used four
     times, so its gradient is the sum over the broadcast axis.
     """
-    while grad.ndim > len(shape):            # axes that broadcasting prepended
+    # axes that broadcasting prepended
+    while grad.ndim > len(shape):
         grad = grad.sum(axis=0)
-    for axis, size in enumerate(shape):      # axes stretched from size 1
+    # axes stretched from size 1
+    for axis, size in enumerate(shape):
         if size == 1 and grad.shape[axis] != 1:
             grad = grad.sum(axis=axis, keepdims=True)
     return grad
@@ -31,15 +33,19 @@ def as_tensor(x):
 class Tensor:
     """An array that remembers how it was computed."""
 
-    __array_ufunc__ = None   # makes ndarray + Tensor call Tensor.__radd__
+    # makes ndarray + Tensor call Tensor.__radd__
+    __array_ufunc__ = None
 
     def __init__(self, data, requires_grad=False):
         self.data = np.array(data, dtype=float)
         self.requires_grad = requires_grad
         self.grad = None          # filled in by backward()
-        self._parents = ()        # the tensors this one was computed from
-        self._backward = None     # maps out.grad to a tuple of parent grads
-        self._op = ""             # the operation's name, for debugging
+        # the tensors this one was computed from
+        self._parents = ()
+        # maps out.grad to a tuple of parent grads
+        self._backward = None
+        # the operation's name, for debugging
+        self._op = ""
 
     @classmethod
     def from_op(cls, data, parents, backward, op=""):
@@ -83,8 +89,10 @@ class Tensor:
                 raise ValueError("backward() without a gradient needs a scalar")
             grad = np.ones_like(self.data)
 
-        # Topological order: every tensor appears after all of its parents.
-        # An explicit stack avoids Python's recursion limit on deep graphs.
+        # Topological order: every tensor appears after all of
+        # its parents.
+        # An explicit stack avoids Python's recursion limit on
+        # deep graphs.
         order, visited, stack = [], set(), [(self, False)]
         while stack:
             node, parents_done = stack.pop()
@@ -96,13 +104,15 @@ class Tensor:
                 stack.extend((p, False) for p in node._parents
                              if id(p) not in visited)
 
-        # Walk the graph from the output back to the leaves (the chain rule).
+        # Walk the graph from the output back to the leaves (the
+        # chain rule).
         grads = {id(self): np.asarray(grad, dtype=float)}
         for node in reversed(order):
             g = grads.pop(id(node), None)
             if g is None or not node.requires_grad:
                 continue
-            if node._backward is None:                    # a leaf
+            # a leaf
+            if node._backward is None:
                 node.grad = np.array(g) if node.grad is None else node.grad + g
                 continue
             node.grad = g

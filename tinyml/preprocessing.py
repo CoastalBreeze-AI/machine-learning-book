@@ -66,7 +66,8 @@ class StandardScaler(Transformer):
         X = np.asarray(X, dtype=float)
         self.mean_ = X.mean(axis=0)
         scale = X.std(axis=0)
-        self.scale_ = np.where(scale > 0, scale, 1.0)  # leave constant columns alone
+        # leave constant columns alone
+        self.scale_ = np.where(scale > 0, scale, 1.0)
         return self
 
     def transform(self, X):

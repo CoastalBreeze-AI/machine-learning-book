@@ -61,9 +61,11 @@ class GaussianNB(NaiveBayes):
 
     def _feature_log_likelihood(self, X):
         X = np.asarray(X, dtype=float)
-        diff = X[:, None, :] - self.theta_[None, :, :]          # shape (n, k, d)
+        # shape (n, k, d)
+        diff = X[:, None, :] - self.theta_[None, :, :]
         log_pdf = -0.5 * (np.log(2 * np.pi * self.var_) + diff ** 2 / self.var_)
-        return np.nansum(log_pdf, axis=2)                       # NaN terms count as 0
+        # NaN terms count as 0
+        return np.nansum(log_pdf, axis=2)
 
 
 class CategoricalNB(NaiveBayes):

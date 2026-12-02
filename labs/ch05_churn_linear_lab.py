@@ -18,8 +18,10 @@ from tinyml.data import make_churn
 from tinyml.linear import Lasso, Ridge
 from tinyml.preprocessing import TableEncoder, train_test_split
 
-# Predict support_calls from everything else. In data.py its true mean is
-# 0.8 + 0.015 * (monthly - 60) + 0.6 * (age >= 65) + 0.2 * (region == south).
+# Predict support_calls from everything else. In data.py its
+# true mean is
+# 0.8 + 0.015 * (monthly - 60) + 0.6 * (age >= 65) + 0.2 *
+# (region == south).
 FEATURES = ["tenure_months", "monthly_charges", "total_charges", "age"]
 CATEGORIES = ["contract", "payment_method", "region"]
 
@@ -53,7 +55,8 @@ from tinyml.preprocessing import TableEncoder, train_test_split
 
 NUMERIC = ["tenure_months", "monthly_charges", "total_charges", "support_calls", "age"]
 CATEGORICAL = ["contract", "payment_method", "region"]
-# Per-unit log-odds effects from the true model in data.py (main effects).
+# Per-unit log-odds effects from the true model in data.py (main
+# effects).
 TRUE = {"tenure_months": -0.045, "monthly_charges": 0.03, "total_charges": 0.0,
         "support_calls": 0.35, "age": -0.01}
 
@@ -66,15 +69,18 @@ encoder, model = pipe["encode"], pipe["model"]
 print(f"test accuracy {np.mean(pipe.predict(X_test) == y_test):.3f}, "
       f"Newton iterations {model.n_iter_}")
 
-# Scaled coefficients are per standard deviation; divide by it for per unit.
+# Scaled coefficients are per standard deviation; divide by it
+# for per unit.
 per_unit = model.coef_[:len(NUMERIC)] / encoder.scaler_.scale_
 print(f"{'feature':16s} {'per SD':>7s} {'per unit':>9s} {'true':>7s} {'odds x':>7s}")
 for name, sd_coef, unit_coef in zip(NUMERIC, model.coef_, per_unit):
     print(f"{name:16s} {sd_coef:7.3f} {unit_coef:9.4f} {TRUE[name]:7.3f} "
           f"{np.exp(unit_coef):7.3f}")
 
-# One-hot coefficients are identified only up to a constant per variable,
-# so compare differences between categories of the same variable.
+# One-hot coefficients are identified only up to a constant per
+# variable,
+# so compare differences between categories of the same
+# variable.
 coef = dict(zip(encoder.feature_names_, model.coef_))
 contrasts = [("contract=month-to-month", "contract=two-year", 1.5),
              ("contract=one-year", "contract=two-year", 0.3),

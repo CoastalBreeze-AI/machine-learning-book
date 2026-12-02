@@ -172,7 +172,8 @@ def mse_loss(pred, target):
     return ((pred - target) ** 2).mean()
 
 
-from tinyml.base import Estimator   # imported here, where the lab first needs them
+# imported here, where the lab first needs them
+from tinyml.base import Estimator
 from tinyml.optim import Adam
 
 
@@ -237,7 +238,8 @@ def im2col(x, k, stride=1, padding=0):
     pad = ((0, 0), (0, 0), (padding, padding), (padding, padding))
     xp = np.pad(x.data, pad)
     cols = np.empty((N, C, k, k, out_h, out_w))
-    for di in range(k):                   # k*k strided slices, not N*L loops
+    # k*k strided slices, not N*L loops
+    for di in range(k):
         for dj in range(k):
             cols[:, :, di, dj] = xp[:, :, di:di + stride * out_h:stride,
                                     dj:dj + stride * out_w:stride]
@@ -273,7 +275,8 @@ class Conv2d(Module):
 
     def forward(self, x):
         cols, (out_h, out_w) = im2col(x, self.k, self.stride, self.padding)
-        out = self.weight @ cols + self.bias      # (F, CKK) @ (N, CKK, L)
+        # (F, CKK) @ (N, CKK, L)
+        out = self.weight @ cols + self.bias
         return out.reshape(x.shape[0], -1, out_h, out_w)
 
 
@@ -325,7 +328,8 @@ class BatchNorm(Module):
     def __init__(self, num_features, momentum=0.1, eps=1e-5):
         self.gamma = Tensor(np.ones(num_features), requires_grad=True)
         self.beta = Tensor(np.zeros(num_features), requires_grad=True)
-        self.running_mean = np.zeros(num_features)   # arrays, not parameters
+        # arrays, not parameters
+        self.running_mean = np.zeros(num_features)
         self.running_var = np.ones(num_features)
         self.momentum, self.eps = momentum, eps
 
@@ -403,7 +407,8 @@ class MultiHeadAttention(Module):
     def forward(self, x):
         batch, n, d_model = x.shape
         qkv = self.qkv(x).reshape(batch, n, 3, self.n_heads, self.d_head)
-        qkv = qkv.transpose(2, 0, 3, 1, 4)        # (3, batch, heads, n, d_head)
+        # (3, batch, heads, n, d_head)
+        qkv = qkv.transpose(2, 0, 3, 1, 4)
         q, k, v = qkv[0], qkv[1], qkv[2]
         mask = causal_mask(n) if self.causal else None
         heads, weights = scaled_dot_product_attention(q, k, v, mask)

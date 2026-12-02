@@ -11,7 +11,8 @@ import numpy as np
 
 def _proportions(counts, eps=1e-4):
     p = np.asarray(counts, dtype=float) / max(np.sum(counts), 1)
-    return np.clip(p, eps, None)  # an empty bin would make the log infinite
+    # an empty bin would make the log infinite
+    return np.clip(p, eps, None)
 
 
 def psi(reference, current, bins=10):
@@ -29,7 +30,8 @@ def psi(reference, current, bins=10):
                              minlength=len(edges) + 1)
     cur_counts = np.bincount(np.searchsorted(edges, cur_ok, side="right"),
                              minlength=len(edges) + 1)
-    ref_counts = np.append(ref_counts, len(reference) - len(ref_ok))  # missing bin
+    # missing bin
+    ref_counts = np.append(ref_counts, len(reference) - len(ref_ok))
     cur_counts = np.append(cur_counts, len(current) - len(cur_ok))
     r, c = _proportions(ref_counts), _proportions(cur_counts)
     return float(np.sum((c - r) * np.log(c / r)))
@@ -57,7 +59,8 @@ def ks_statistic(reference, current):
     d = float(np.max(np.abs(cdf_a - cdf_b)))
     n_eff = len(a) * len(b) / (len(a) + len(b))
     lam = (math.sqrt(n_eff) + 0.12 + 0.11 / math.sqrt(n_eff)) * d
-    if lam < 0.3:  # the series converges slowly here, and p is 1 to 5 places
+    # the series converges slowly here, and p is 1 to 5 places
+    if lam < 0.3:
         return d, 1.0
     p = 2 * sum((-1) ** (j - 1) * math.exp(-2 * j * j * lam * lam) for j in range(1, 101))
     return d, float(min(max(p, 0.0), 1.0))

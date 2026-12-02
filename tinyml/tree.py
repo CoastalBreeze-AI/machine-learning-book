@@ -40,10 +40,12 @@ def best_split(x, stats, cost, min_leaf):
     """
     order = np.argsort(x, kind="stable")
     xs = x[order]
-    left = np.cumsum(stats[order], axis=0)[:-1]  # left child = first i+1 rows
+    # left child = first i+1 rows
+    left = np.cumsum(stats[order], axis=0)[:-1]
     right = left[-1] + stats[order[-1]] - left
     n_left = np.arange(1, len(x))
-    valid = ((xs[1:] > xs[:-1])  # never split between equal values
+    # never split between equal values
+    valid = ((xs[1:] > xs[:-1])
              & (n_left >= min_leaf) & (len(x) - n_left >= min_leaf))
     if not valid.any():
         return None
@@ -88,7 +90,8 @@ class _BaseTree(Estimator):
                             (self.n_node_samples_, len(rows))]:
                 attr.append(v)
             if (depth >= max_depth or len(rows) < 2 * self.min_samples_leaf
-                    or node_cost <= 1e-12):  # stop: too deep, too small, or pure
+                    # stop: too deep, too small, or pure
+                    or node_cost <= 1e-12):
                 return node
             features = (rng.choice(d, n_try, replace=False) if n_try < d
                         else range(d))
@@ -100,7 +103,8 @@ class _BaseTree(Estimator):
                     best = (found[0], f, found[1])
             child_cost, f, threshold = best
             if f < 0:
-                return node  # no allowed split on the features tried
+                # no allowed split on the features tried
+                return node
             importance[f] += node_cost - child_cost
             goes_left = X[rows, f] <= threshold
             self.feature_[node], self.threshold_[node] = f, threshold
@@ -120,7 +124,8 @@ class _BaseTree(Estimator):
         X = np.asarray(X, dtype=float)
         node = np.zeros(len(X), dtype=int)
         while True:
-            rows = np.flatnonzero(self.left_[node] != -1)  # rows not yet at a leaf
+            # rows not yet at a leaf
+            rows = np.flatnonzero(self.left_[node] != -1)
             if len(rows) == 0:
                 return node
             at = node[rows]
@@ -143,12 +148,14 @@ class DecisionTreeClassifier(_BaseTree):
         self.classes_, codes = np.unique(y, return_inverse=True)
         w = np.ones(len(codes)) if sample_weight is None else np.asarray(sample_weight)
         stats = np.zeros((len(codes), len(self.classes_)))
-        stats[np.arange(len(codes)), codes] = w  # weighted one-hot class counts
+        # weighted one-hot class counts
+        stats[np.arange(len(codes)), codes] = w
         self._cost = {"gini": gini_cost, "entropy": entropy_cost}[self.criterion]
         return self._grow(X, stats)
 
     def _leaf_value(self, counts):
-        return counts / counts.sum()  # class proportions in the leaf
+        # class proportions in the leaf
+        return counts / counts.sum()
 
     def _describe(self, node, decimals):
         p = self.value_[node]
@@ -180,7 +187,8 @@ class DecisionTreeRegressor(_BaseTree):
         return self._grow(X, stats)
 
     def _leaf_value(self, stats):
-        return stats[1] / stats[0]  # weighted mean of y in the leaf
+        # weighted mean of y in the leaf
+        return stats[1] / stats[0]
 
     def _describe(self, node, decimals):
         return f"leaf: n={self.n_node_samples_[node]}, value={self.value_[node]:.{decimals}f}"

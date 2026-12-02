@@ -7,7 +7,8 @@ from tinyml.base import Estimator
 def squared_distances(X, C):
     """Returns the (n, k) squared Euclidean distances from rows of X to rows of C."""
     d2 = (X ** 2).sum(axis=1)[:, None] - 2 * X @ C.T + (C ** 2).sum(axis=1)[None, :]
-    return np.maximum(d2, 0.0)                 # rounding can make tiny values negative
+    # rounding can make tiny values negative
+    return np.maximum(d2, 0.0)
 
 
 def kmeans_plus_plus(X, k, rng):
@@ -36,11 +37,14 @@ class KMeans(Estimator):
 
     def _lloyd(self, X, centers):
         for iteration in range(1, self.n_iter + 1):
-            labels = squared_distances(X, centers).argmin(axis=1)      # assign
+            # assign
+            labels = squared_distances(X, centers).argmin(axis=1)
             new = centers.copy()
-            for j in range(self.n_clusters):                            # update
+            # update
+            for j in range(self.n_clusters):
                 members = X[labels == j]
-                if len(members):               # an empty cluster keeps its center
+                # an empty cluster keeps its center
+                if len(members):
                     new[j] = members.mean(axis=0)
             shift = np.sum((new - centers) ** 2)
             centers = new
@@ -104,7 +108,8 @@ def adjusted_rand_index(labels_true, labels_pred):
     table = np.zeros((t.max() + 1, p.max() + 1))
     np.add.at(table, (t, p), 1)
 
-    def pairs(counts):                   # number of pairs within each group, summed
+    # number of pairs within each group, summed
+    def pairs(counts):
         return np.sum(counts * (counts - 1) / 2)
 
     both, rows, cols = pairs(table), pairs(table.sum(axis=1)), pairs(table.sum(axis=0))
@@ -126,11 +131,14 @@ def log_gaussians(X, means, covariances, covariance_type):
     for j, (mean, cov) in enumerate(zip(means, covariances)):
         diff = X - mean
         if covariance_type == "full":
-            L = np.linalg.cholesky(cov)                     # cov = L L^T
-            z = np.linalg.solve(L, diff.T)                  # whitened differences
+            # cov = L L^T
+            L = np.linalg.cholesky(cov)
+            # whitened differences
+            z = np.linalg.solve(L, diff.T)
             mahalanobis = np.sum(z ** 2, axis=0)
             log_det = 2 * np.sum(np.log(np.diag(L)))
-        else:                                               # cov holds d variances
+        # cov holds d variances
+        else:
             mahalanobis = np.sum(diff ** 2 / cov, axis=1)
             log_det = np.sum(np.log(cov))
         out[:, j] = -0.5 * (d * np.log(2 * np.pi) + log_det + mahalanobis)
@@ -141,7 +149,8 @@ def m_step(X, resp, covariance_type, reg_covar):
     """Weighted maximum likelihood: each point counts toward component j in
     proportion to its responsibility resp[i, j]. Returns weights, means, covs."""
     n, d = X.shape
-    counts = resp.sum(axis=0) + 1e-10                       # soft cluster sizes
+    # soft cluster sizes
+    counts = resp.sum(axis=0) + 1e-10
     means = resp.T @ X / counts[:, None]
     covs = []
     for j in range(resp.shape[1]):
@@ -179,10 +188,12 @@ class GaussianMixture(Estimator):
     def fit(self, X, y=None):
         X = np.asarray(X, dtype=float)
         start = KMeans(self.n_components, n_init=1, seed=self.seed).fit(X).labels_
-        self._update(X, np.eye(self.n_components)[start])  # start from k-means
+        # start from k-means
+        self._update(X, np.eye(self.n_components)[start])
         history = [self.score(X)]
         for _ in range(self.n_iter):
-            self._update(X, self.predict_proba(X))           # E-step, then M-step
+            # E-step, then M-step
+            self._update(X, self.predict_proba(X))
             history.append(self.score(X))
             if history[-1] - history[-2] < self.tol:
                 break

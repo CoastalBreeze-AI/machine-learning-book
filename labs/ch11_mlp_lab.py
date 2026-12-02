@@ -51,7 +51,8 @@ def make_spirals(n=600, noise=0.2, seed=0):
     """Two interleaved spirals in the plane: a classic nonlinear problem."""
     rng = np.random.default_rng(seed)
     y = np.arange(n) % 2
-    t = rng.uniform(0.5, 3.0 * np.pi, n)        # angle along the spiral
+    # angle along the spiral
+    t = rng.uniform(0.5, 3.0 * np.pi, n)
     X = np.column_stack([t * np.cos(t + np.pi * y), t * np.sin(t + np.pi * y)])
     return X / 5.0 + rng.normal(0, noise, (n, 2)) / 5.0, y
 

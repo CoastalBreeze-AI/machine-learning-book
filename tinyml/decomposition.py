@@ -24,8 +24,10 @@ class PCA(Transformer):
         biggest = np.abs(Vt).argmax(axis=1)
         Vt *= np.sign(Vt[np.arange(len(Vt)), biggest])[:, None]
         k = self.n_components or len(S)
-        variance = S ** 2 / (n - 1)                  # variance along each direction
-        self.components_ = Vt[:k]                    # one row per component
+        # variance along each direction
+        variance = S ** 2 / (n - 1)
+        # one row per component
+        self.components_ = Vt[:k]
         self.singular_values_ = S[:k]
         self.explained_variance_ = variance[:k]
         self.explained_variance_ratio_ = variance[:k] / variance.sum()

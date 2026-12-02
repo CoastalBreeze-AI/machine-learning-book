@@ -57,7 +57,8 @@ X_tr, X_te = readable(train), readable(test)
 rng = np.random.default_rng(0)
 predictions = []
 for b in range(5):
-    rows = rng.integers(0, len(X_tr), len(X_tr))  # a bootstrap sample
+    # a bootstrap sample
+    rows = rng.integers(0, len(X_tr), len(X_tr))
     t = DecisionTreeClassifier(max_depth=3).fit(X_tr[rows], y_train[rows])
     left = t.left_[0]
     print(f"tree {b}: root {NAMES[t.feature_[0]]} <= {t.threshold_[0]:.1f}, "

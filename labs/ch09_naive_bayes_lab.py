@@ -35,7 +35,8 @@ model.fit(cubic_features(x_train), y_train)
 
 x_test = np.array([-3.0, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 3.0])
 mean, std = model.predict(cubic_features(x_test), return_std=True)
-epistemic = np.sqrt(std ** 2 - 1 / model.beta)       # remove the noise part
+# remove the noise part
+epistemic = np.sqrt(std ** 2 - 1 / model.beta)
 
 print("posterior mean weights:", np.round(model.mean_, 3))
 print(f"{'x':>5} {'true f':>8} {'mean':>8} {'std':>7} {'epistemic':>10}")
@@ -107,7 +108,8 @@ probabilities = {}
 for name, model in models.items():
     p = model.fit(X_train, y_train).predict_proba(X_test)[:, 1]
     probabilities[name] = p
-    extreme = np.mean((p < 0.05) | (p > 0.95))     # share of very confident predictions
+    # share of very confident predictions
+    extreme = np.mean((p < 0.05) | (p > 0.95))
     print(f"{name:<22} {accuracy(y_test, (p >= 0.5).astype(int)):6.3f} "
           f"{roc_auc(y_test, p):6.3f} {log_loss(y_test, p):8.3f} "
           f"{brier_score(y_test, p):6.3f} {expected_calibration_error(y_test, p):6.3f} "
@@ -115,7 +117,8 @@ for name, model in models.items():
 
 
 # ---- Listing 9.10 ----
-# Continues Listing 9.9: probabilities, X_train, y_train, and y_test are defined there.
+# Continues Listing 9.9: probabilities, X_train, y_train, and
+# y_test are defined there.
 print(f"{'bin':<9} {'LR mean p':>9} {'observed':>9} {'n':>4}   "
       f"{'NB mean p':>9} {'observed':>9} {'n':>4}")
 lr = calibration_curve(y_test, probabilities["logistic regression"], n_bins=5)
@@ -124,7 +127,8 @@ for b in range(5):
     print(f"{b / 5:.1f}-{(b + 1) / 5:.1f}   {lr[0][b]:9.3f} {lr[1][b]:9.3f} {lr[2][b]:4d}   "
           f"{nb[0][b]:9.3f} {nb[1][b]:9.3f} {nb[2][b]:4d}")
 
-# The independence assumption, checked: correlation within each class.
+# The independence assumption, checked: correlation within each
+# class.
 for label in (0, 1):
     rows = (y_train == label) & ~np.isnan(X_train["total_charges"])
     r = np.corrcoef(X_train["tenure_months"][rows], X_train["total_charges"][rows])[0, 1]

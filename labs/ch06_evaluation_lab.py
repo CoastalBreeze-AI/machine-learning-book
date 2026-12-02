@@ -29,7 +29,8 @@ CATEGORICAL = ["contract", "payment_method", "region"]
 class MajorityClass(Estimator):
     """A baseline that ignores X and predicts the training base rate."""
 
-    def __init__(self):  # no hyperparameters, but clone() needs a signature
+    # no hyperparameters, but clone() needs a signature
+    def __init__(self):
         pass
 
     def fit(self, X, y):
@@ -70,7 +71,8 @@ for name, model in models.items():
     cells = [f"{s.mean():.3f} +/- {s.std(ddof=1):.3f}" for s in results[name].values()]
     print(f"{name:15s} " + " ".join(f"{c:>15s}" for c in cells))
 
-# Is degree 2 really better than the plain model? Compare fold by fold.
+# Is degree 2 really better than the plain model? Compare fold
+# by fold.
 a, b = results["degree 2"]["roc_auc"], results["all features"]["roc_auc"]
 t, p = corrected_resampled_ttest(a, b, test_train_ratio=1 / 9)
 print(f"AUC gain of degree 2: {np.mean(a - b):+.4f}, corrected t = {t:.2f}, p = {p:.3f}")
@@ -114,7 +116,8 @@ print(f"recall >= 0.8 needs threshold {thresholds[k]:.3f}: "
 from tinyml.metrics import brier_score, calibration_curve
 from tinyml.model_selection import cross_val_predict
 
-# Out-of-fold probabilities give every training row an honest prediction.
+# Out-of-fold probabilities give every training row an honest
+# prediction.
 cv = StratifiedKFold(n_splits=10, seed=0)
 for alpha in [1e-3, 1.0]:
     p = cross_val_predict(logistic(NUMERIC, CATEGORICAL, alpha=alpha),
@@ -134,13 +137,15 @@ cv = StratifiedKFold(n_splits=10, seed=0)
 scores = cross_validate(leaky, X_train, y_train, cv, {"accuracy": accuracy})
 print(f"CV accuracy with retention_offer_days: {scores['accuracy'].mean():.3f}")
 
-# Screen: how well does each single encoded column rank churners by itself?
+# Screen: how well does each single encoded column rank churners
+# by itself?
 encoder = TableEncoder(LEAKY, CATEGORICAL, missing_indicators=True).fit(X_train)
 X = encoder.transform(X_train)
 screen = []
 for j, name in enumerate(encoder.feature_names_):
     auc = roc_auc(y_train, X[:, j])
-    screen.append((max(auc, 1 - auc), name))  # direction doesn't matter
+    # direction doesn't matter
+    screen.append((max(auc, 1 - auc), name))
 for auc, name in sorted(screen, reverse=True)[:5]:
     print(f"  single-feature AUC {auc:.3f}  {name}")
 

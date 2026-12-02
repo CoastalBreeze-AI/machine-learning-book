@@ -84,7 +84,8 @@ def thresholds_for_tpr(y_true, score, group, target_tpr):
     for g in np.unique(group):
         positives = np.sort(score[(group == g) & (y_true == 1)])[::-1]
         k = max(int(np.ceil(target_tpr * len(positives))), 1)
-        chosen[str(g)] = float(positives[k - 1])  # the k-th highest positive score
+        # the k-th highest positive score
+        chosen[str(g)] = float(positives[k - 1])
     return chosen
 
 

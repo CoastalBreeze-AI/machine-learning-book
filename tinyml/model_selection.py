@@ -74,8 +74,10 @@ class TimeSeriesSplit:
             yield np.arange(edges[k]), np.arange(edges[k], edges[k + 1])
 
 
-# Scorers that need a probability or score rather than a hard prediction.
-# Any function can override this by setting fn.needs_proba = True or False.
+# Scorers that need a probability or score rather than a hard
+# prediction.
+# Any function can override this by setting fn.needs_proba =
+# True or False.
 SCORE_BASED = {"roc_auc", "average_precision", "log_loss", "brier_score"}
 LOWER_IS_BETTER = {"mse", "mae", "log_loss", "brier_score"}
 
@@ -86,7 +88,8 @@ def _needs_proba(scorer):
 
 
 def _is_classification(y):
-    return np.asarray(y).dtype.kind in "biu"  # integer or Boolean labels
+    # integer or Boolean labels
+    return np.asarray(y).dtype.kind in "biu"
 
 
 def _resolve(cv, y, scoring):

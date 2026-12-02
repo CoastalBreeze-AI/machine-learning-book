@@ -53,7 +53,9 @@ fitted = {}
 for name, columns, scale, model in experiments:
     X_train = np.column_stack([F_train[c] for c in columns])
     X_test = np.column_stack([F_test[c] for c in columns])
-    if scale:  # standardize with the training means and standard deviations
+    # standardize with the training means and standard
+    # deviations
+    if scale:
         model = Pipeline([("scale", StandardScaler()), ("model", model)])
     fitted[name] = model.fit(X_train, t_train)
     final = model["model"] if scale else model

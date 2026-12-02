@@ -30,7 +30,8 @@ def make_churn(n=5000, seed=0, drift=False):
     region = rng.choice(REGIONS, size=n, p=[0.30, 0.25, 0.25, 0.20])
     age = np.clip(np.round(rng.normal(45, 15, n)), 18, 90)
 
-    # Older customers are somewhat more likely to sign long contracts.
+    # Older customers are somewhat more likely to sign long
+    # contracts.
     long_bias = 0.6 * (age - 45) / 15
     m2m_share = 0.62 if drift else 0.52
     logits = np.column_stack([np.full(n, np.log(m2m_share / (1 - m2m_share)) + 0.6),
@@ -49,8 +50,10 @@ def make_churn(n=5000, seed=0, drift=False):
     monthly = np.round(monthly, 2)
     total = np.round(monthly * tenure * rng.normal(1.0, 0.03, n), 2)
 
-    # New customers often have no billing history yet, so total_charges is
-    # missing more often when tenure is short: missing at random, given tenure.
+    # New customers often have no billing history yet, so
+    # total_charges is
+    # missing more often when tenure is short: missing at
+    # random, given tenure.
     p_missing = np.where(tenure <= 2, 0.35, 0.02)
     total = np.where(rng.random(n) < p_missing, np.nan, total)
 
@@ -58,7 +61,8 @@ def make_churn(n=5000, seed=0, drift=False):
     call_rate = 0.8 + 0.015 * (monthly - 60) + 0.6 * senior + 0.2 * (region == "south")
     support_calls = rng.poisson(np.clip(call_rate, 0.05, None)).astype(float)
 
-    # The true model of churn. Nothing outside this block affects the label.
+    # The true model of churn. Nothing outside this block
+    # affects the label.
     calls_weight = 0.60 if drift else 0.35
     z = (-1.2
          + 1.5 * (contract == "month-to-month")
@@ -71,8 +75,10 @@ def make_churn(n=5000, seed=0, drift=False):
          - 0.01 * (age - 45))
     y = (rng.random(n) < _sigmoid(z)).astype(int)
 
-    # A leaky column: retention offers are usually made after a customer asks
-    # to cancel, so the column is recorded mostly for customers who churned.
+    # A leaky column: retention offers are usually made after a
+    # customer asks
+    # to cancel, so the column is recorded mostly for customers
+    # who churned.
     has_offer = rng.random(n) < np.where(y == 1, 0.85, 0.05)
     offer_days = np.where(has_offer, rng.integers(1, 31, n), np.nan)
 
@@ -106,8 +112,10 @@ def make_shapes(n=2000, size=12, seed=0, noise=0.15):
     rows, cols = np.mgrid[0:size, 0:size].astype(float)
     X = np.empty((n, 1, size, size))
     for i in range(n):
-        r = rng.uniform(0.2, 0.36) * size                # half-width of the shape
-        cy, cx = rng.uniform(r, size - 1 - r, size=2)    # keep it inside the frame
+        # half-width of the shape
+        r = rng.uniform(0.2, 0.36) * size
+        # keep it inside the frame
+        cy, cx = rng.uniform(r, size - 1 - r, size=2)
         dy, dx = rows - cy, cols - cx
         if y[i] == 0:      # square
             mask = np.maximum(np.abs(dx), np.abs(dy)) <= r

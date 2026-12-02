@@ -17,7 +17,8 @@ from tinyml.autograd import Tensor
 from tinyml.nn import (Module, Embedding, Linear, LayerNorm, TransformerBlock,
                        sinusoidal_positions, cross_entropy)
 
-SEP = 10   # the separator token; digits are 0-9, so the vocabulary has 11
+# the separator token; digits are 0-9, so the vocabulary has 11
+SEP = 10
 
 
 class SortTransformer(Module):
@@ -44,20 +45,23 @@ class SortTransformer(Module):
 
     def forward(self, ids):
         n = ids.shape[1]
-        h = self.tok(ids)                              # (batch, n, d_model)
+        # (batch, n, d_model)
+        h = self.tok(ids)
         if self.positions == "learned":
             h = h + self.pos(np.arange(n))
         elif self.positions == "sinusoidal":
             h = h + self.pos_table[:n]
         for block in self.blocks:
             h = block(h)
-        return self.head(self.norm(h))                 # (batch, n, vocab)
+        # (batch, n, vocab)
+        return self.head(self.norm(h))
 
 
 def make_batch(X, Y):
     """Inputs [x, SEP, y_1..y_{L-1}] and next-token targets [x_2.., SEP, y]."""
     sep = np.full((len(X), 1), SEP)
-    seq = np.concatenate([X, sep, Y], axis=1)          # length 2L + 1
+    # length 2L + 1
+    seq = np.concatenate([X, sep, Y], axis=1)
     return seq[:, :-1], seq[:, 1:]
 
 
@@ -119,7 +123,8 @@ def show_attention(model, x, y, layer, head):
     tokens they may attend to. Weights under 5 percent are shown as dots.
     """
     inputs, _ = make_batch(x[None, :], y[None, :])
-    model(inputs)                                    # fills last_weights
+    # fills last_weights
+    model(inputs)
     weights = model.blocks[layer].attn.last_weights[0, head]
     names = [str(t) if t != SEP else "|" for t in inputs[0]]
     L = model.length

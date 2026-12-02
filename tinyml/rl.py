@@ -15,7 +15,8 @@ class GridWorld:
     direction instead (each side half the time). Reaching G or P ends the
     episode. States are numbered row * n_cols + col.
     """
-    MOVES = ((-1, 0), (0, 1), (1, 0), (0, -1))   # up, right, down, left
+    # up, right, down, left
+    MOVES = ((-1, 0), (0, 1), (1, 0), (0, -1))
     ARROWS = "^>v<"
 
     def __init__(self, layout=DEFAULT_LAYOUT, slip=0.0, step_reward=-0.04,
@@ -136,8 +137,10 @@ def policy_iteration(env, gamma=0.95, max_iter=100):
     for it in range(1, max_iter + 1):
         V = policy_evaluation(env, policy, gamma)
         Q = q_from_v(env, V, gamma)
-        # Keep the current action unless another is strictly better, so
-        # ties between equally good actions cannot make the loop cycle.
+        # Keep the current action unless another is strictly
+        # better, so
+        # ties between equally good actions cannot make the loop
+        # cycle.
         better = Q.max(axis=1) > Q[np.arange(env.n_states), policy] + 1e-12
         if not better.any():
             break
@@ -170,9 +173,11 @@ class QLearningAgent:
         if done:
             target = reward
         elif self.method == "sarsa":
-            target = reward + self.gamma * self.Q[s2, a2]    # on-policy
+            # on-policy
+            target = reward + self.gamma * self.Q[s2, a2]
         else:
-            target = reward + self.gamma * self.Q[s2].max()  # off-policy
+            # off-policy
+            target = reward + self.gamma * self.Q[s2].max()
         self.Q[s, a] += self.alpha * (target - self.Q[s, a])
 
     def greedy_policy(self):
@@ -217,7 +222,8 @@ def reinforce(env, n_episodes=2000, lr=0.1, lr_baseline=0.1, gamma=0.95,
     b = np.zeros(env.n_states)
     returns = []
     for _ in range(n_episodes):
-        # 1. Generate an episode by following the current policy.
+        # 1. Generate an episode by following the current
+        # policy.
         s, done, episode = env.reset(), False, []
         for _ in range(max_steps):
             a = rng.choice(env.n_actions, p=softmax_policy(theta, s))
@@ -228,7 +234,8 @@ def reinforce(env, n_episodes=2000, lr=0.1, lr_baseline=0.1, gamma=0.95,
                 break
         returns.append(sum(r for _, _, r in episode))
 
-        # 2. Walk backward, accumulating the return G_t from each step.
+        # 2. Walk backward, accumulating the return G_t from
+        # each step.
         G = 0.0
         for t in reversed(range(len(episode))):
             s, a, reward = episode[t]
@@ -237,6 +244,7 @@ def reinforce(env, n_episodes=2000, lr=0.1, lr_baseline=0.1, gamma=0.95,
             if baseline:
                 b[s] += lr_baseline * (G - b[s])
             grad_log_pi = -softmax_policy(theta, s)
-            grad_log_pi[a] += 1.0              # d/dtheta[s] of log pi(a|s)
+            # d/dtheta[s] of log pi(a|s)
+            grad_log_pi[a] += 1.0
             theta[s] += lr * (gamma ** t) * advantage * grad_log_pi
     return theta, np.array(returns)

@@ -28,7 +28,8 @@ def permutation_importance(model, table, y, columns=None, metric=neg_log_loss,
     for name in columns or list(table):
         drops = []
         for _ in range(n_repeats):
-            shuffled = dict(table)  # a shallow copy; only one column is replaced
+            # a shallow copy; only one column is replaced
+            shuffled = dict(table)
             shuffled[name] = rng.permutation(table[name])
             drops.append(base - metric(y, model.predict_proba(shuffled)[:, 1]))
         result[name] = (float(np.mean(drops)), float(np.std(drops)))

@@ -29,14 +29,16 @@ class RandomForestClassifier(Estimator):
         self.estimators_ = []
         oob_votes = np.zeros((n, k))
         for _ in range(self.n_estimators):
-            rows = rng.integers(0, n, n)  # a bootstrap sample, with replacement
+            # a bootstrap sample, with replacement
+            rows = rng.integers(0, n, n)
             tree = DecisionTreeClassifier(self.max_depth, self.min_samples_leaf,
                                           self.criterion, self.max_features,
                                           seed=int(rng.integers(2 ** 31)))
             tree.fit(X[rows], codes[rows])
             self.estimators_.append(tree)
             out = np.ones(n, dtype=bool)
-            out[rows] = False  # about 37% of rows are out of bag for each tree
+            # about 37% of rows are out of bag for each tree
+            out[rows] = False
             oob_votes[np.ix_(out, tree.classes_)] += tree.predict_proba(X[out])
         voted = oob_votes.sum(axis=1) > 0
         self.oob_proba_ = oob_votes[voted] / oob_votes[voted].sum(axis=1, keepdims=True)
@@ -49,7 +51,8 @@ class RandomForestClassifier(Estimator):
         X = np.asarray(X, dtype=float)
         proba = np.zeros((len(X), len(self.classes_)))
         for tree in self.estimators_:
-            proba[:, tree.classes_] += tree.predict_proba(X)  # a tree may miss a class
+            # a tree may miss a class
+            proba[:, tree.classes_] += tree.predict_proba(X)
         return proba / len(self.estimators_)
 
     def predict(self, X):
@@ -57,7 +60,8 @@ class RandomForestClassifier(Estimator):
 
 
 def _sigmoid(z):
-    return 0.5 * (1.0 + np.tanh(0.5 * z))  # 1 / (1 + e^-z), without overflow
+    # 1 / (1 + e^-z), without overflow
+    return 0.5 * (1.0 + np.tanh(0.5 * z))
 
 
 class AdaBoostClassifier(Estimator):
@@ -79,25 +83,31 @@ class AdaBoostClassifier(Estimator):
             tree.fit(X, signs, sample_weight=w)
             h = tree.predict(X)
             error = np.sum(w[h != signs]) / np.sum(w)
-            if error >= 0.5:  # no better than chance on the weighted data
+            # no better than chance on the weighted data
+            if error >= 0.5:
                 break
             alpha = 0.5 * np.log((1 - error) / max(error, 1e-12))
             self.estimators_.append(tree)
             self.alphas_.append(alpha)
-            if error == 0:  # a perfect learner: reweighting would change nothing
+            # a perfect learner: reweighting would change
+            # nothing
+            if error == 0:
                 break
-            w = w * np.exp(-alpha * signs * h)  # up-weight the mistakes
+            # up-weight the mistakes
+            w = w * np.exp(-alpha * signs * h)
             w /= w.sum()
         return self
 
     def decision_function(self, X):
-        F = np.zeros(len(X))  # with no learners, every score is 0
+        # with no learners, every score is 0
+        F = np.zeros(len(X))
         for alpha, tree in zip(self.alphas_, self.estimators_):
             F += alpha * tree.predict(X)
         return F
 
     def predict_proba(self, X):
-        p = _sigmoid(2 * self.decision_function(X))  # F estimates half the log-odds
+        # F estimates half the log-odds
+        p = _sigmoid(2 * self.decision_function(X))
         return np.column_stack([1 - p, p])
 
     def predict(self, X):
@@ -127,12 +137,15 @@ class GradientBoostingClassifier(Estimator):
         y01 = (y == self.classes_[1]).astype(float)
         rng = np.random.default_rng(self.seed)
         n = len(y01)
-        self.init_ = np.log(y01.mean() / (1 - y01.mean()))  # the best constant
+        # the best constant
+        self.init_ = np.log(y01.mean() / (1 - y01.mean()))
         F = np.full(n, self.init_)
         self.estimators_, self.train_loss_ = [], []
         for _ in range(self.n_estimators):
             p = _sigmoid(F)
-            residual = y01 - p  # the negative gradient of log-loss with respect to F
+            # the negative gradient of log-loss with respect to
+            # F
+            residual = y01 - p
             rows = (rng.choice(n, round(self.subsample * n), replace=False)
                     if self.subsample < 1 else np.arange(n))
             tree = DecisionTreeRegressor(self.max_depth, self.min_samples_leaf,

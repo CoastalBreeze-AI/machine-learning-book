@@ -50,7 +50,8 @@ def precision(y_true, y_pred, positive=1):
     y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
     predicted = y_pred == positive
     if not predicted.any():
-        return 0.0  # a common convention; the ratio is undefined
+        # a common convention; the ratio is undefined
+        return 0.0
     return float(np.mean(y_true[predicted] == positive))
 
 
@@ -78,7 +79,8 @@ def roc_curve(y_true, score):
     y_true, score = np.asarray(y_true), np.asarray(score, dtype=float)
     order = np.argsort(-score, kind="stable")
     score, y_sorted = score[order], y_true[order] == 1
-    # Keep the last position of each run of tied scores, so ties move together.
+    # Keep the last position of each run of tied scores, so ties
+    # move together.
     last = np.r_[np.flatnonzero(np.diff(score)), len(score) - 1]
     tp = np.cumsum(y_sorted)[last]
     fp = (last + 1) - tp

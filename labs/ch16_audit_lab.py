@@ -27,7 +27,8 @@ CATEGORICAL = ["contract", "payment_method", "region"]
 table, y = make_churn(n=5000, seed=0)
 X_train, X_test, y_train, y_test = train_test_split(table, y, test_size=0.2,
                                                     seed=0, stratify=True)
-audit_table, y_audit = make_churn(n=20000, seed=7)  # a large, fresh audit sample
+# a large, fresh audit sample
+audit_table, y_audit = make_churn(n=20000, seed=7)
 
 
 def age_group(t):
@@ -56,7 +57,8 @@ def audit(name, model, t, y_true, threshold=0.5, show_groups=False):
 model = fit(NUMERIC)
 audit("test set (1,000 rows)", model, X_test, y_test, show_groups=True)
 audit("audit sample (20,000 rows)", model, audit_table, y_audit, show_groups=True)
-blind = fit([c for c in NUMERIC if c != "age"])  # "fairness through unawareness"
+# "fairness through unawareness"
+blind = fit([c for c in NUMERIC if c != "age"])
 audit("without age, audit sample", blind, audit_table, y_audit)
 calls, group = audit_table["support_calls"], age_group(audit_table)
 print(f"mean support calls: 65+ {calls[group == '65+'].mean():.2f}, "

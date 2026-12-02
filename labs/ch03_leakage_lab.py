@@ -31,11 +31,14 @@ class TinyLogistic(Estimator):
         self.n_iter = n_iter
 
     def fit(self, X, y):
-        A = np.column_stack([np.ones(len(X)), X])  # ones for the intercept
+        # ones for the intercept
+        A = np.column_stack([np.ones(len(X)), X])
         self.w_ = np.zeros(A.shape[1])
         for _ in range(self.n_iter):
-            p = 1.0 / (1.0 + np.exp(-A @ self.w_))  # predicted P(churn)
-            self.w_ -= self.lr * A.T @ (p - y) / len(y)  # step down the gradient
+            # predicted P(churn)
+            p = 1.0 / (1.0 + np.exp(-A @ self.w_))
+            # step down the gradient
+            self.w_ -= self.lr * A.T @ (p - y) / len(y)
         return self
 
     def predict(self, X):
@@ -57,7 +60,8 @@ leaky = Pipeline([("encode", TableEncoder(LEAKY, CATEGORICAL,
                                           missing_indicators=True)),
                   ("model", TinyLogistic())]).fit(train, y_train)
 
-# When the model is used, nobody has been offered a retention deal yet.
+# When the model is used, nobody has been offered a retention
+# deal yet.
 deployed = dict(test, retention_offer_days=np.full(len(y_test), np.nan))
 offer = ~np.isnan(test["retention_offer_days"])
 results = [("always predict 'stays'", np.zeros(len(y_test))),

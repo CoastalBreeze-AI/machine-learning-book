@@ -31,8 +31,10 @@ class BayesianLinearRegression(Estimator):
     def fit(self, X, y):
         Phi, y = self._design(X), np.asarray(y, dtype=float)
         precision = self.alpha * np.eye(Phi.shape[1]) + self.beta * Phi.T @ Phi
-        self.cov_ = np.linalg.inv(precision)                 # S_N
-        self.mean_ = self.beta * self.cov_ @ Phi.T @ y       # m_N
+        # S_N
+        self.cov_ = np.linalg.inv(precision)
+        # m_N
+        self.mean_ = self.beta * self.cov_ @ Phi.T @ y
         if self.fit_intercept:
             self.intercept_, self.coef_ = self.mean_[0], self.mean_[1:]
         else:
@@ -61,6 +63,7 @@ class BayesianLinearRegression(Estimator):
         n, m = Phi.shape
         fit = self.beta / 2 * np.sum((y - Phi @ self.mean_) ** 2)
         size = self.alpha / 2 * self.mean_ @ self.mean_
-        _, logdet_cov = np.linalg.slogdet(self.cov_)     # = -log det(precision)
+        # = -log det(precision)
+        _, logdet_cov = np.linalg.slogdet(self.cov_)
         return (m / 2 * np.log(self.alpha) + n / 2 * np.log(self.beta)
                 - fit - size + logdet_cov / 2 - n / 2 * np.log(2 * np.pi))

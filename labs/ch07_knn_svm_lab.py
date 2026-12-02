@@ -51,7 +51,8 @@ print(f"all features, scaled:   {accuracy(y_test, full.predict(test)):.3f}")
 # ---- Listing 7.4 ----
 from tinyml.metrics import roc_auc
 
-# Hold out part of the training set; the test set stays untouched.
+# Hold out part of the training set; the test set stays
+# untouched.
 fit_part, val_part, y_fit, y_val = train_test_split(train, y_train, test_size=0.25,
                                                     seed=1, stratify=True)
 encoder = TableEncoder(NUMERIC, CATEGORICAL).fit(fit_part)
@@ -70,10 +71,12 @@ for k in [1, 3, 9, 25, 51, 101, 201, 501]:
 rng = np.random.default_rng(0)
 print("    d   nearest/farthest   edge for 1% of the cube")
 for d in [1, 2, 10, 100, 1000]:
-    points = rng.random((1000, d))  # uniform in the unit cube [0, 1]^d
+    # uniform in the unit cube [0, 1]^d
+    points = rng.random((1000, d))
     query = rng.random(d)
     dist = np.sqrt(((points - query) ** 2).sum(axis=1))
-    # A sub-cube holding 1% of the volume has edge 0.01 ** (1 / d).
+    # A sub-cube holding 1% of the volume has edge 0.01 ** (1 /
+    # d).
     print(f"{d:5d}   {dist.min() / dist.max():16.3f}   {0.01 ** (1 / d):10.3f}")
 
 

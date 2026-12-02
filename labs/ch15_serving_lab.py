@@ -29,7 +29,8 @@ FEATURES = NUMERIC + CATEGORICAL
 table, y = make_churn(n=5000, seed=0)
 X_train, X_test, y_train, y_test = train_test_split(table, y, test_size=0.2,
                                                     seed=0, stratify=True)
-X_train = {c: X_train[c] for c in FEATURES}  # drop the leaky column for good
+# drop the leaky column for good
+X_train = {c: X_train[c] for c in FEATURES}
 model = Pipeline([("encode", TableEncoder(NUMERIC, CATEGORICAL)),
                   ("classify", LogisticRegression())]).fit(X_train, y_train)
 p_test = model.predict_proba(X_test)[:, 1]
@@ -68,7 +69,8 @@ for problem in validate_input(bad, info["schema"])[0]:
     print("error:", problem)
 
 app = PredictionApp(loaded, info)
-server = make_server(app)  # a real HTTP server on a free local port
+# a real HTTP server on a free local port
+server = make_server(app)
 url = f"http://127.0.0.1:{server.server_address[1]}"
 
 
@@ -99,8 +101,10 @@ print("records logged for monitoring:", len(app.log))
 # ---- Listing 15.11 ----
 from tinyml.monitor import DriftReport, psi
 
-same_table, same_y = make_churn(n=5000, seed=1)              # a new sample, no drift
-drift_table, drift_y = make_churn(n=5000, seed=2, drift=True)  # a year later
+# a new sample, no drift
+same_table, same_y = make_churn(n=5000, seed=1)
+# a year later
+drift_table, drift_y = make_churn(n=5000, seed=2, drift=True)
 
 report = DriftReport(X_train)
 print("New sample from the training distribution:")
@@ -122,8 +126,10 @@ import numpy as np
 from tinyml.base import clone
 from tinyml.metrics import log_loss
 
-# Simulated data lets us evaluate on large fresh samples, so that differences
-# of a point or two aren't lost in the noise of a 1,000-row test set.
+# Simulated data lets us evaluate on large fresh samples, so
+# that differences
+# of a point or two aren't lost in the noise of a 1,000-row test
+# set.
 old_world, y_old = make_churn(n=20000, seed=5)
 new_world, y_new = make_churn(n=20000, seed=6, drift=True)
 

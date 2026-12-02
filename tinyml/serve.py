@@ -16,7 +16,8 @@ import numpy as np
 
 from tinyml.base import Estimator
 
-TRUSTED_MODULES = ("tinyml.",)  # Only classes from these modules are rebuilt.
+# Only classes from these modules are rebuilt.
+TRUSTED_MODULES = ("tinyml.",)
 
 
 def to_jsonable(value):
@@ -24,7 +25,8 @@ def to_jsonable(value):
     if isinstance(value, Estimator):
         cls = type(value)
         state = {k: to_jsonable(v) for k, v in vars(value).items()
-                 if k.endswith("_") and not k.startswith("_")}  # learned attributes
+                 # learned attributes
+                 if k.endswith("_") and not k.startswith("_")}
         return {"__estimator__": f"{cls.__module__}.{cls.__qualname__}",
                 "params": to_jsonable(value.get_params()), "state": state}
     if isinstance(value, np.ndarray):

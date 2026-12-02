@@ -17,10 +17,12 @@ def pairwise_distances(A, B, metric="euclidean"):
     A, B = np.asarray(A, dtype=float), np.asarray(B, dtype=float)
     if metric == "euclidean":
         sq = (A ** 2).sum(axis=1)[:, None] - 2 * A @ B.T + (B ** 2).sum(axis=1)[None, :]
-        return np.sqrt(np.maximum(sq, 0.0))  # rounding can make tiny values negative
+        # rounding can make tiny values negative
+        return np.sqrt(np.maximum(sq, 0.0))
     if metric == "manhattan":
         D = np.zeros((len(A), len(B)))
-        for j in range(A.shape[1]):  # one feature at a time keeps memory small
+        # one feature at a time keeps memory small
+        for j in range(A.shape[1]):
             D += np.abs(A[:, j, None] - B[None, :, j])
         return D
     if metric == "cosine":
@@ -40,7 +42,8 @@ def nearest_neighbors(X_train, X_query, k, metric="euclidean", batch_size=500):
     all_dist, all_index = [], []
     for start in range(0, len(X_query), batch_size):
         D = pairwise_distances(X_query[start:start + batch_size], X_train, metric)
-        # argpartition finds the k smallest in linear time; then sort just those.
+        # argpartition finds the k smallest in linear time; then
+        # sort just those.
         index = np.argpartition(D, k - 1, axis=1)[:, :k]
         dist = np.take_along_axis(D, index, axis=1)
         order = np.argsort(dist, axis=1, kind="stable")
@@ -57,8 +60,10 @@ def _neighbor_weights(dist, weights):
         with np.errstate(divide="ignore"):
             w = 1.0 / dist
         exact = np.isinf(w)
-        rows = exact.any(axis=1)  # a query that coincides with training points
-        w[rows] = exact[rows].astype(float)  # uses only those points
+        # a query that coincides with training points
+        rows = exact.any(axis=1)
+        # uses only those points
+        w[rows] = exact[rows].astype(float)
         return w
     raise ValueError(f"unknown weights '{weights}'")
 
