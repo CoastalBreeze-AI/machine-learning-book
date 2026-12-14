@@ -1,6 +1,7 @@
 """Tests for Chapter 16: tinyml/fairness.py, tinyml/explain.py, tinyml/privacy.py.
 
-Run from Instructor Materials/Labs:  python -m unittest tests.test_ch16
+Run it from the folder that contains tests/ and tinyml/:
+    python -m unittest tests.test_ch16
 """
 import math
 import unittest

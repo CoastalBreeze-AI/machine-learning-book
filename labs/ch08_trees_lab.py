@@ -1,8 +1,8 @@
 """Chapter 8 lab: Listings 8.5, 8.6, 8.7, 8.9, 8.12, 8.13.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from this folder or from
-the Labs folder, for example: python labs/ch08_trees_lab.py
+Generated from the chapter, so it matches the printed code.
+Run it from the folder that contains labs/ and tinyml/:
+    python labs/ch08_trees_lab.py
 """
 import os
 import sys

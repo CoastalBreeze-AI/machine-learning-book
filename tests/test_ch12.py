@@ -1,6 +1,7 @@
 """Tests for Chapter 12: convolution, pooling, dropout, batch norm, make_shapes.
 
-Run from Instructor Materials/Labs:  python -m unittest tests.test_ch12
+Run it from the folder that contains tests/ and tinyml/:
+    python -m unittest tests.test_ch12
 """
 import unittest
 

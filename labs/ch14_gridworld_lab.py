@@ -1,8 +1,8 @@
 """Chapter 14 lab: Listings 14.7, 14.8, 14.9, 14.10.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from this folder or from
-the Labs folder, for example: python labs/ch14_gridworld_lab.py
+Generated from the chapter, so it matches the printed code.
+Run it from the folder that contains labs/ and tinyml/:
+    python labs/ch14_gridworld_lab.py
 """
 import os
 import sys

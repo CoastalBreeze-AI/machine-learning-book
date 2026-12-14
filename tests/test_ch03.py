@@ -1,6 +1,7 @@
 """Tests for Chapter 3: the estimator interface, the churn data, and preprocessing.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch03
+Run it from the folder that contains tests/ and tinyml/:
+    python -m unittest tests.test_ch03
 """
 import unittest
 

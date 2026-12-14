@@ -1,7 +1,8 @@
 """Tests for Chapter 13: the Transformer layers in tinyml.nn and
 make_sort_task in tinyml.data.
 
-Run from Instructor Materials/Labs:  python -m unittest tests.test_ch13
+Run it from the folder that contains tests/ and tinyml/:
+    python -m unittest tests.test_ch13
 """
 import unittest
 

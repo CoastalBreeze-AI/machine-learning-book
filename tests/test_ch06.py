@@ -1,6 +1,7 @@
 """Tests for tinyml/metrics.py and tinyml/model_selection.py (Chapter 6).
 
-Run from Instructor Materials/Labs:  python -m unittest tests.test_ch06
+Run it from the folder that contains tests/ and tinyml/:
+    python -m unittest tests.test_ch06
 """
 import itertools
 import math

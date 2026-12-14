@@ -1,8 +1,8 @@
 """Chapter 9 lab: Listings 9.7, 9.8, 9.9, 9.10.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from this folder or from
-the Labs folder, for example: python labs/ch09_naive_bayes_lab.py
+Generated from the chapter, so it matches the printed code.
+Run it from the folder that contains labs/ and tinyml/:
+    python labs/ch09_naive_bayes_lab.py
 """
 import os
 import sys

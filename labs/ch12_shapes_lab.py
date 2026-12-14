@@ -1,8 +1,8 @@
 """Chapter 12 lab: Listings 12.8, 12.9, 12.10.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from this folder or from
-the Labs folder, for example: python labs/ch12_shapes_lab.py
+Generated from the chapter, so it matches the printed code.
+Run it from the folder that contains labs/ and tinyml/:
+    python labs/ch12_shapes_lab.py
 """
 import os
 import sys

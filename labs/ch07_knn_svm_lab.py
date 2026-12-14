@@ -1,8 +1,8 @@
 """Chapter 7 lab: Listings 7.3, 7.4, 7.5, 7.6, 7.10, 7.11, 7.12.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from this folder or from
-the Labs folder, for example: python labs/ch07_knn_svm_lab.py
+Generated from the chapter, so it matches the printed code.
+Run it from the folder that contains labs/ and tinyml/:
+    python labs/ch07_knn_svm_lab.py
 """
 import os
 import sys

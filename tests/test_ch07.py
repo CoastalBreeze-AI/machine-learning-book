@@ -1,6 +1,7 @@
 """Tests for Chapter 7: nearest neighbors and kernel SVMs.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch07
+Run it from the folder that contains tests/ and tinyml/:
+    python -m unittest tests.test_ch07
 """
 import unittest
 

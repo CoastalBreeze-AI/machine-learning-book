@@ -1,6 +1,7 @@
 """Tests for the Chapter 5 models in tinyml/linear.py.
 
-Run from Instructor Materials/Labs:  python -m unittest tests.test_ch05
+Run it from the folder that contains tests/ and tinyml/:
+    python -m unittest tests.test_ch05
 """
 import unittest
 

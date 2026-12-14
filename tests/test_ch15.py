@@ -1,6 +1,7 @@
 """Tests for Chapter 15: tinyml/serve.py and tinyml/monitor.py.
 
-Run from Instructor Materials/Labs:  python -m unittest tests.test_ch15
+Run it from the folder that contains tests/ and tinyml/:
+    python -m unittest tests.test_ch15
 """
 import json
 import math

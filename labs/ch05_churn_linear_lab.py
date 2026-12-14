@@ -1,8 +1,8 @@
 """Chapter 5 lab: Listings 5.7, 5.8, 5.9.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from this folder or from
-the Labs folder, for example: python labs/ch05_churn_linear_lab.py
+Generated from the chapter, so it matches the printed code.
+Run it from the folder that contains labs/ and tinyml/:
+    python labs/ch05_churn_linear_lab.py
 """
 import os
 import sys

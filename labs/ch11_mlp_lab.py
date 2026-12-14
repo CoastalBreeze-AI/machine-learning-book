@@ -1,8 +1,8 @@
 """Chapter 11 lab: Listings 11.17, 11.19, 11.20.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from this folder or from
-the Labs folder, for example: python labs/ch11_mlp_lab.py
+Generated from the chapter, so it matches the printed code.
+Run it from the folder that contains labs/ and tinyml/:
+    python labs/ch11_mlp_lab.py
 """
 import os
 import sys

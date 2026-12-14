@@ -1,6 +1,7 @@
 """Tests for Chapter 4: optimizers, the gradient checker, and LinearRegression.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch04
+Run it from the folder that contains tests/ and tinyml/:
+    python -m unittest tests.test_ch04
 """
 import unittest
 

@@ -1,6 +1,7 @@
 """Tests for Chapter 11: tinyml.autograd, tinyml.nn, and tinyml.optim.
 
-Run from Instructor Materials/Labs:  python -m unittest tests.test_ch11
+Run it from the folder that contains tests/ and tinyml/:
+    python -m unittest tests.test_ch11
 """
 import unittest
 
