@@ -161,9 +161,8 @@ for label, rows in [("tenure <= 2", tenure <= 2), ("tenure  > 2", tenure > 2)]:
           f"{monthly[m].mean():5.1f} vs {monthly[p].mean():5.1f}")
 
 # How much would we bill on average? In this simulation, the
-# expected total
-# is tenure * monthly, which is known for every row, missing or
-# not.
+# expected total is tenure * monthly, which is known for every
+# row, missing or not.
 expected = tenure * monthly
 filled = np.where(missing, np.nanmedian(train["total_charges"]),
                   train["total_charges"])

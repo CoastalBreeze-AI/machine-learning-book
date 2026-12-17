@@ -116,8 +116,8 @@ class Ridge(Estimator):
         Xc, yc = X - x_mean, y - y_mean
         A = Xc.T @ Xc + self.alpha * np.eye(X.shape[1])
         # lstsq rather than solve, so alpha=0 still works when
-        # columns are
-        # collinear (it then returns the minimum-norm solution).
+        # columns are collinear (it then returns the
+        # minimum-norm solution).
         self.coef_ = np.linalg.lstsq(A, Xc.T @ yc, rcond=None)[0]
         self.intercept_ = y_mean - x_mean @ self.coef_
         return self
@@ -228,9 +228,8 @@ class LogisticRegression(Estimator):
                 hessian += 1e-10 * np.eye(d + 1)
                 step = np.linalg.solve(hessian, gradient)
                 # A full Newton step can overshoot when the
-                # classes are nearly
-                # separable, so halve it until the objective
-                # decreases.
+                # classes are nearly separable, so halve it
+                # until the objective decreases.
                 current = objective(theta)
                 while objective(theta - step) > current and np.abs(step).max() > 1e-12:
                     step = step / 2

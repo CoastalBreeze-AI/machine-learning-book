@@ -38,9 +38,8 @@ for r in search["results"]:
 print("chosen:", search["best_params"])
 
 # Nested CV: the search runs inside each outer training fold, so
-# the outer
-# score measures the whole procedure, including the choice of
-# alpha.
+# the outer score measures the whole procedure, including the
+# choice of alpha.
 outer, scores, chosen = StratifiedKFold(5, seed=1), [], []
 for train, test in outer.split(X_train, y_train):
     inner = grid_search(pipe, grid, _take(X_train, train), y_train[train],

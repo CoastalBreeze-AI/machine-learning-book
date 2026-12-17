@@ -21,8 +21,7 @@ class NotAModel:
 
     def __reduce__(self):
         # pickle will call print(...) while loading. An attacker
-        # would
-        # name os.system or subprocess.run here instead.
+        # would name os.system or subprocess.run here instead.
         return (print, ("This ran during pickle.loads. It could have been anything.",))
 
 

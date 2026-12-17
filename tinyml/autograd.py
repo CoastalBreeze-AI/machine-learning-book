@@ -90,9 +90,8 @@ class Tensor:
             grad = np.ones_like(self.data)
 
         # Topological order: every tensor appears after all of
-        # its parents.
-        # An explicit stack avoids Python's recursion limit on
-        # deep graphs.
+        # its parents. An explicit stack avoids Python's
+        # recursion limit on deep graphs.
         order, visited, stack = [], set(), [(self, False)]
         while stack:
             node, parents_done = stack.pop()

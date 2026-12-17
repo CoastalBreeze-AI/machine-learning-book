@@ -127,9 +127,8 @@ from tinyml.base import clone
 from tinyml.metrics import log_loss
 
 # Simulated data lets us evaluate on large fresh samples, so
-# that differences
-# of a point or two aren't lost in the noise of a 1,000-row test
-# set.
+# that differences of a point or two aren't lost in the noise of
+# a 1,000-row test set.
 old_world, y_old = make_churn(n=20000, seed=5)
 new_world, y_new = make_churn(n=20000, seed=6, drift=True)
 

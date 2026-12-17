@@ -75,9 +75,8 @@ class TimeSeriesSplit:
 
 
 # Scorers that need a probability or score rather than a hard
-# prediction.
-# Any function can override this by setting fn.needs_proba =
-# True or False.
+# prediction. Any function can override this by setting
+# fn.needs_proba = True or False.
 SCORE_BASED = {"roc_auc", "average_precision", "log_loss", "brier_score"}
 LOWER_IS_BETTER = {"mse", "mae", "log_loss", "brier_score"}
 

@@ -108,9 +108,8 @@ table, y = make_churn()
 X_train, X_test, _, _ = train_test_split(table, y, test_size=0.2, seed=0, stratify=True)
 
 # Corrupt 30 test rows by shuffling total_charges among them.
-# Each corrupted
-# value is a real customer's value, so every column's
-# distribution is unchanged.
+# Each corrupted value is a real customer's value, so every
+# column's distribution is unchanged.
 rng = np.random.default_rng(1)
 n_test = len(X_test["age"])
 corrupt = rng.choice(n_test, size=30, replace=False)

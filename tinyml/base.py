@@ -20,9 +20,8 @@ class Estimator:
 
     def get_params(self):
         # A class without its own __init__ has no
-        # hyperparameters. Skipping
-        # *args and **kwargs handles object.__init__, which
-        # accepts both.
+        # hyperparameters. Skipping *args and **kwargs handles
+        # object.__init__, which accepts both.
         params = inspect.signature(type(self).__init__).parameters.values()
         return {p.name: getattr(self, p.name) for p in params
                 if p.name != "self" and p.kind not in (p.VAR_POSITIONAL, p.VAR_KEYWORD)}

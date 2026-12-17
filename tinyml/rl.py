@@ -138,9 +138,8 @@ def policy_iteration(env, gamma=0.95, max_iter=100):
         V = policy_evaluation(env, policy, gamma)
         Q = q_from_v(env, V, gamma)
         # Keep the current action unless another is strictly
-        # better, so
-        # ties between equally good actions cannot make the loop
-        # cycle.
+        # better, so ties between equally good actions cannot
+        # make the loop cycle.
         better = Q.max(axis=1) > Q[np.arange(env.n_states), policy] + 1e-12
         if not better.any():
             break

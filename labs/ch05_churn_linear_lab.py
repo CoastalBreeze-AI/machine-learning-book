@@ -19,9 +19,8 @@ from tinyml.linear import Lasso, Ridge
 from tinyml.preprocessing import TableEncoder, train_test_split
 
 # Predict support_calls from everything else. In data.py its
-# true mean is
-# 0.8 + 0.015 * (monthly - 60) + 0.6 * (age >= 65) + 0.2 *
-# (region == south).
+# true mean is 0.8 + 0.015 * (monthly - 60) + 0.6 * (age >= 65)
+# + 0.2 * (region == south).
 FEATURES = ["tenure_months", "monthly_charges", "total_charges", "age"]
 CATEGORIES = ["contract", "payment_method", "region"]
 
@@ -78,9 +77,8 @@ for name, sd_coef, unit_coef in zip(NUMERIC, model.coef_, per_unit):
           f"{np.exp(unit_coef):7.3f}")
 
 # One-hot coefficients are identified only up to a constant per
-# variable,
-# so compare differences between categories of the same
-# variable.
+# variable, so compare differences between categories of the
+# same variable.
 coef = dict(zip(encoder.feature_names_, model.coef_))
 contrasts = [("contract=month-to-month", "contract=two-year", 1.5),
              ("contract=one-year", "contract=two-year", 0.3),

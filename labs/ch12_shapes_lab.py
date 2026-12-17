@@ -83,8 +83,7 @@ def train(model, X, y, X_val, y_val, epochs=20, lr=3e-3, weight_decay=0.0,
     for p, saved in zip(params, best_weights):
         p.data[...] = saved
     # BatchNorm running statistics are not parameters; a fuller
-    # version
-    # would save and restore them too.
+    # version would save and restore them too.
     return best_acc, best_epoch + 1, epoch + 1
 
 

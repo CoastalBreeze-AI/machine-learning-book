@@ -279,9 +279,8 @@ for m in [10, 100, 1_000, 10_000, 100_000]:
           f"|error| {abs(running[m - 1] - 0.321):.4f}")
 
 # Central limit theorem: means of a skewed distribution become
-# nearly Gaussian.
-# Exponential(1) has mean 1 and standard deviation 1, and is far
-# from symmetric.
+# nearly Gaussian. Exponential(1) has mean 1 and standard
+# deviation 1, and is far from symmetric.
 print("\n   m   skewness   P(Z < -1.645)   P(Z > 1.645)   (Gaussian: 0, 0.05, 0.05)")
 for m in [1, 5, 30, 200]:
     means = rng.exponential(1.0, size=(20_000, m)).mean(axis=1)
