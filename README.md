@@ -11,6 +11,7 @@ This repository matches the **first printing, 2026**. Corrections are listed in 
 | `tinyml/` | The complete library: 24 modules and an empty `__init__.py`. Each module is the concatenation of its listings, in chapter order (Appendix A, Table A.1) |
 | `tests/` | The library's tests, one file per chapter from 3 to 16 (Appendix A, Section A.4) |
 | `labs/` | Each chapter's lab listings that aren't module code, as one runnable script per chapter, generated from the chapter. `ch13_sort_lab.py` is the script the chapter calls `sort_lab.py` |
+| `demos/` | Each chapter's script listings outside the lab section, as one runnable script per chapter, generated from the chapter. All of Chapter 16's scripts are in its lab, so it has no demo |
 | `diagrams/` | The book's 18 diagrams as SVG files, one per figure (`chNN/figNN_MM.svg` is Figure N.M). They're part of the book, not the code: see License below |
 | `CHECKSUMS.txt` | The SHA-256 hash of every file in `tinyml/` |
 | `ERRATA.md` | Corrections to the book and the code |
@@ -44,7 +45,13 @@ python -m unittest tests.test_ch05        # one chapter's tests
 python labs/ch03_leakage_lab.py
 ```
 
-Each lab script puts this folder on Python's path itself, so `tinyml` imports either way. Your own scripts should live in this folder, next to `tinyml`, or set `PYTHONPATH` to it (Appendix A, Section A.5).
+**Run a chapter's demonstrations** from this folder; they print the output shown in the book, most in a few seconds:
+
+```text
+python demos/ch09_demo.py
+```
+
+Each lab and demo script puts this folder on Python's path itself, so `tinyml` imports either way. Your own scripts should live in this folder, next to `tinyml`, or set `PYTHONPATH` to it (Appendix A, Section A.5).
 
 Printed numbers should match the book exactly, except fit and prediction times and, on a different machine or BLAS library, the last digits of a few ill-conditioned results and the model hash in Chapter 15 (Appendix A, Section A.6).
 
